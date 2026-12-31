@@ -2272,12 +2272,12 @@
        ※ 자리표시자("YOUR_...") 상태에서는 자동으로 즉시 체험 가능한 4인 데모 모드로 실행됩니다.
        ===================================================================== */
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAXyQ1_fA7kLyY4bmJx-iN5mh5FNB_Gb9s",
-      authDomain: "essay-study-2027.firebaseapp.com",
-     projectId: "essay-study-2027",
-      storageBucket: "essay-study-2027.firebasestorage.app",
-     messagingSenderId: "291663432691",
-     appId: "1:291663432691:web:4fb238233f6f85de626086"
+       apiKey: "AIzaSyAXyQ1_fA7kLyY4bmJx-iN5mh5FNB_Gb9s",
+       authDomain: "essay-study-2027.firebaseapp.com",
+       projectId: "essay-study-2027",
+       storageBucket: "essay-study-2027.firebasestorage.app",
+       messagingSenderId: "291663432691",
+        appId: "1:291663432691:web:4fb238233f6f85de626086"
     };
 
     const IS_LIVE_CONFIG = Boolean(
@@ -2289,8 +2289,24 @@
     );
 
     const LS_IDENTITY = 'essay_v3_identity';
+    const LS_DEVICE_ID = 'essay_v3_device_id';
     const LS_LOCAL = 'essay_v3_local_study';
     const LS_DEMO = 'essay_v3_local_db_v2';
+
+    function getDeviceMemberId() {
+      let id = safeGet(LS_DEVICE_ID, '');
+      if (id && typeof id === 'string') return id;
+      try {
+        id = (window.crypto && typeof window.crypto.randomUUID === 'function')
+          ? `m_${window.crypto.randomUUID()}`
+          : `m_${Date.now().toString(36)}_${Math.random().toString(16).slice(2, 10)}`;
+      } catch (e) {
+        id = `m_${Date.now().toString(36)}_${Math.random().toString(16).slice(2, 10)}`;
+      }
+      safeSet(LS_DEVICE_ID, id);
+      return id;
+    }
+    const DEVICE_MEMBER_ID = getDeviceMemberId();
 
     /* =====================================================================
        📚 100% CARRIED-OVER CURRICULUM DATA (7 MODULES)
@@ -2922,9 +2938,12 @@
       const rc = identity.roomCode;
       const roomRef = fs.doc(db, 'rooms', rc);
 
-      // Register current member
-      await fs.setDoc(fs.doc(db, 'rooms', rc, 'members', memberKey(identity.nickname)), {
+      // Always write to this device's stable memberId doc so renaming updates in place (no duplicate members!)
+      await fs.setDoc(fs.doc(db, 'rooms', rc, 'members', DEVICE_MEMBER_ID), {
+        memberId: DEVICE_MEMBER_ID,
+        name: identity.nickname,
         nickname: identity.nickname,
+        updatedAt: Date.now(),
         lastActiveAt: Date.now()
       }, { merge: true });
 
@@ -2955,9 +2974,19 @@
         renderAll();
       }));
 
-      // Listen members
+      // Listen members (deduplicated cleanly, preferring nickname || name)
       fb.unsubs.push(fs.onSnapshot(fs.collection(db, 'rooms', rc, 'members'), (qs) => {
-        roomState.members = qs.docs.map(d => d.data().nickname).filter(Boolean);
+        const seen = new Set();
+        const names = [];
+        qs.docs.forEach(d => {
+          const data = d.data() || {};
+          const n = String(data.nickname || data.name || '').trim();
+          if (n && !seen.has(n)) {
+            seen.add(n);
+            names.push(n);
+          }
+        });
+        roomState.members = names;
         renderAll();
       }));
 
@@ -4003,15 +4032,46 @@
       const rc = document.getElementById('in-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       const nn = document.getElementById('in-nickname').value.trim();
       if (!rc || !nn) { showToast('방 코드와 닉네임을 모두 입력해 주세요.'); return; }
+      const oldName = identity.nickname;
+      const oldRoom = identity.roomCode;
       identity.roomCode = rc;
       identity.nickname = nn;
       saveIdentity();
       document.getElementById('entry-modal').classList.remove('open');
 
       if (roomState.mode === 'live' && fb) {
+        // Rename existing member doc in place (same DEVICE_MEMBER_ID)
         await connectFirestoreRoom();
+        // If user stayed in same room and renamed, also update active round vote labels if present
+        if (oldRoom === rc && oldName && oldName !== nn) {
+          const r = getActiveRound();
+          if (r) {
+            for (const o of roomState.scheduleOptions) {
+              if (Array.isArray(o.votes) && o.votes.includes(oldName)) {
+                const updatedVotes = [...new Set(o.votes.map(v => v === oldName ? nn : v))];
+                try {
+                  await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', rc, 'rounds', r.id, 'schedule_options', o.id), { votes: updatedVotes });
+                } catch (err) {}
+              }
+            }
+          }
+        }
       } else {
-        ensureMemberInDemo(nn);
+        // In local/demo mode, rename in place so no stray old nickname remains!
+        if (oldName && oldName !== nn && demoDb.members.includes(oldName) && !demoDb.members.includes(nn)) {
+          demoDb.members = demoDb.members.map(m => m === oldName ? nn : m);
+          demoDb.scheduleOptions.forEach(o => {
+            if (o.createdBy === oldName) o.createdBy = nn;
+            if (Array.isArray(o.votes)) o.votes = [...new Set(o.votes.map(v => v === oldName ? nn : v))];
+          });
+          demoDb.feedbacks.forEach(f => {
+            if (f.fromMember === oldName) f.fromMember = nn;
+            if (f.toMember === oldName) f.toMember = nn;
+          });
+          saveDemo();
+        } else {
+          ensureMemberInDemo(nn);
+        }
         syncRoomStateFromDemo();
         renderAll();
       }
@@ -4288,8 +4348,8 @@
       if (!name) return;
       if (name === identity.nickname) { showToast('본인 외 다른 멤버 이름을 입력해 주세요.'); return; }
       if (roomState.mode === 'live' && fb) {
-        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'members', memberKey(name)), {
-          nickname: name, lastActiveAt: Date.now()
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'members', `custom_${memberKey(name)}`), {
+          name, nickname: name, updatedAt: Date.now(), lastActiveAt: Date.now()
         }, { merge: true });
       } else {
         ensureMemberInDemo(name);
