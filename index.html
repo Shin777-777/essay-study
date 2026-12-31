@@ -1,0 +1,4480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 금융공기업 논술 스터디</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --surface-indigo: #eef2ff;
+      --surface-teal: #f0fdfa;
+      --surface-amber: #fffbeb;
+      --surface-rose: #fff1f2;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Persistent Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 58px;
+    }
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .tb-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .tb-back:hover { background: var(--surface-soft); }
+    .tb-brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .tb-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .tb-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .mode-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .mode-dot.demo { background: var(--amber-soft); color: #92400e; }
+    .mode-dot.live { background: var(--teal-soft); color: #115e59; }
+    .mode-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .tb-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .identity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 36px;
+    }
+    .identity-pill:hover { border-color: var(--primary); background: var(--surface-indigo); }
+    .identity-pill .room-tag {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    .app-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .view { display: none; animation: fadeIn 0.18s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Demo Switcher Strip */
+    .demo-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      background: var(--surface-amber);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: #92400e;
+    }
+    .demo-strip strong { font-weight: 700; }
+    .demo-switch-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .mini-pill {
+      border: 1px solid #fcd34d;
+      background: #ffffff;
+      color: #78350f;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .mini-pill.active {
+      background: #b45309;
+      border-color: #b45309;
+      color: #fff;
+    }
+
+    /* Hero Summary Card (Home) */
+    .hero-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 700;
+      color: #eef2ff;
+    }
+    .hero-title {
+      margin: 10px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+    .hero-schedule {
+      font-size: 13.5px;
+      color: #e0e7ff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .hero-members {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #e0e7ff;
+    }
+    .member-chips-dark {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .member-chip-dark {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .member-chip-dark.me {
+      background: #ffffff;
+      color: #312e81;
+      font-weight: 800;
+    }
+
+    /* 6-Step Home Flow */
+    .flow-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 2px 10px;
+    }
+    .flow-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .flow-header span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .step-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .step-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    .step-card:active { transform: translateY(0); }
+    .step-card.highlight {
+      border-color: #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--surface-indigo);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-card.done .step-num {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .step-card.loop .step-num {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .step-body { flex: 1; min-width: 0; }
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .step-desc {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-progress {
+      margin-top: 7px;
+      height: 5px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .step-progress > div {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+    }
+    .step-badge.indigo { background: var(--primary-soft); color: var(--primary); }
+    .step-badge.teal { background: var(--teal-soft); color: #0f766e; }
+    .step-badge.amber { background: var(--amber-soft); color: #92400e; }
+    .step-badge.rose { background: var(--rose-soft); color: #be123c; }
+    .step-arrow {
+      font-size: 18px;
+      color: #94a3b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Section Headers & Cards */
+    .step-page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .step-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .step-page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .step-page-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .card h4 {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card p { margin: 0 0 8px; font-size: 14px; color: var(--text-sub); }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Callouts & Rule Banners */
+    .rule-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-amber);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #78350f;
+    }
+    .callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    .callout.indigo { background: var(--surface-indigo); border-color: #c7d2fe; }
+    .callout.teal { background: var(--surface-teal); border-color: #99f6e4; }
+    .callout.warn { background: var(--surface-amber); border-color: #fde68a; }
+    .callout.rose { background: var(--surface-rose); border-color: #fecdd3; }
+    .callout strong.c-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn:active { transform: scale(0.99); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn.teal:hover { background: #0f766e; }
+    .btn.dark {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .btn.dark:hover { background: #1e293b; }
+    .btn.danger {
+      background: var(--surface-rose);
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .btn.sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; border-radius: 10px; }
+    .btn.block { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Form Controls */
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .field small.hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    input[type="text"], input[type="date"], input[type="time"], textarea, select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+    }
+    .tag.indigo { background: var(--primary-soft); color: var(--primary); }
+    .tag.teal { background: var(--teal-soft); color: #0f766e; }
+    .tag.amber { background: var(--amber-soft); color: #92400e; }
+    .tag.rose { background: var(--rose-soft); color: #be123c; }
+
+    /* One-tap Recipient Pills & Qualitative Tag Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .recipient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.12s ease;
+    }
+    .recipient-pill:hover { border-color: var(--primary); background: var(--surface-indigo); }
+    .recipient-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+    }
+    .recipient-pill .sent-mark {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .recipient-pill.selected .sent-mark {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tag-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .tag-toggle.active {
+      background: var(--surface-indigo);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Lists & Tables */
+    ul.clean-list, ol.clean-list {
+      margin: 4px 0 6px;
+      padding-left: 19px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    ul.clean-list li, ol.clean-list li { margin-bottom: 5px; }
+    ul.clean-list li strong, ol.clean-list li strong { color: var(--text); }
+
+    .table-wrap { overflow-x: auto; margin: 8px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 460px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--text);
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Step 1 Module Navigation */
+    .mod-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .mod-chips::-webkit-scrollbar { display: none; }
+    .mod-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      min-height: 38px;
+      flex-shrink: 0;
+    }
+    .mod-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .mod-chip.done {
+      border-color: #5eead4;
+      background: var(--surface-teal);
+      color: #0f766e;
+    }
+    .mod-chip.active.done {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Before/After Clinic Pairs */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    @media (max-width: 580px) {
+      .ba-grid { grid-template-columns: 1fr; }
+    }
+    .ba-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+    .ba-box.before { background: var(--surface-rose); border-color: #fecdd3; }
+    .ba-box.after { background: var(--surface-teal); border-color: #99f6e4; }
+    .ba-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .ba-box.before .ba-label { color: #be123c; }
+    .ba-box.after .ba-label { color: #0f766e; }
+
+    /* Accordion / Details */
+    details.acc {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    details.acc summary {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "▾";
+      color: var(--text-muted);
+      font-size: 12px;
+      transition: transform 0.15s ease;
+    }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc .acc-body {
+      padding: 0 14px 12px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      border-top: 1px solid var(--surface-soft);
+      padding-top: 10px;
+    }
+
+    /* Ratio Bar */
+    .ratio-bar {
+      display: flex;
+      height: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ratio-bar > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Tab bar inside modules */
+    .seg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .seg-tab {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .seg-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Checklists */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: background 0.12s ease;
+      min-height: 44px;
+    }
+    .check-item:hover { background: var(--surface-soft); }
+    .check-item.checked {
+      background: var(--surface-teal);
+      border-color: #99f6e4;
+      color: #134e4a;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* Schedule Voting Cards (Step 2) */
+    .sched-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .sched-card.confirmed {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+    }
+    .sched-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sched-when {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sched-place {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .vote-tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-indigo);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sched-card.confirmed .vote-tally {
+      background: var(--teal-soft);
+      color: #0f766e;
+    }
+    .vote-bar {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .vote-bar > div {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .sched-card.confirmed .vote-bar > div { background: var(--teal); }
+    .voter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .voter-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .voter-chip.me { background: var(--primary-soft); color: var(--primary); }
+
+    /* Topic / Flashcards (Step 3) */
+    .topic-hero {
+      background: var(--surface-indigo);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .topic-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 6px 0;
+      line-height: 1.35;
+    }
+    .reading-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 7px;
+      background: #fff;
+    }
+    .reading-item a {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: block;
+    }
+    .reading-item p {
+      margin: 4px 0 0;
+      font-size: 12.8px;
+      color: var(--text-sub);
+    }
+    .flashcard {
+      border: 1.5px solid #c7d2fe;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .flashcard.flipped {
+      background: var(--surface-teal);
+      border-color: #5eead4;
+    }
+    .flash-q {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .flash-a {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    /* Timer Box (Step 1 M6 & Step 4) */
+    .timer-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .timer-stage-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .timer-display {
+      font-size: 46px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .timer-sub {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .timer-progress {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+    .timer-progress-seg { height: 100%; opacity: 0.3; transition: opacity 0.2s ease; }
+    .timer-progress-seg.active { opacity: 1; }
+    .timer-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .timer-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .timer-btn.primary { background: #4f46e5; border-color: #6366f1; }
+
+    /* Feedback Inbox Cards (Step 5) */
+    .fb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .fb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .fb-from {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .fb-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .fb-section {
+      margin-top: 7px;
+      font-size: 13.5px;
+    }
+    .fb-section strong {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Bottom Step Navigation */
+    .step-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    /* Playful Instant-Feedback Quizzes */
+    .quiz-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+    }
+    .quiz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .quiz-head strong { font-size: 14px; font-weight: 800; color: var(--text); }
+    .quiz-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+    .quiz-item:last-child { margin-bottom: 0; }
+    .quiz-q {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 40px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: var(--surface-indigo); }
+    .quiz-opt.correct {
+      border-color: var(--teal);
+      background: var(--surface-teal);
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .quiz-opt.wrong {
+      border-color: var(--rose);
+      background: var(--surface-rose);
+      color: #be123c;
+      font-weight: 700;
+    }
+    .quiz-opt.reveal-correct {
+      border-color: #5eead4;
+      background: var(--surface-teal);
+      color: #115e59;
+    }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.6px;
+      line-height: 1.45;
+    }
+    .quiz-feedback.ok { background: var(--surface-teal); color: #115e59; border: 1px solid #99f6e4; }
+    .quiz-feedback.no { background: var(--surface-amber); color: #78350f; border: 1px solid #fde68a; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
+    .empty-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Persistent Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="tb-left">
+        <button id="btn-home-back" class="tb-back" type="button" title="홈(1→6단계)으로" style="display:none;" aria-label="홈으로 돌아가기">‹</button>
+        <div class="tb-brand">
+          <div class="tb-title">2027 금융공기업 논술 스터디</div>
+          <div class="tb-sub">
+            <span id="tb-round-label">1회차</span>
+            <span id="tb-mode-badge" class="mode-dot demo">데모 모드</span>
+          </div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button id="btn-open-entry" class="identity-pill" type="button" title="방 코드·닉네임 변경">
+          <span class="room-tag" id="tb-room-code">STUDY4</span>
+          <span>·</span>
+          <span id="tb-nickname">나</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <!-- Optional Local Demo / Sample Data Bar (hidden in live Firebase mode) -->
+    <div id="demo-strip" class="demo-strip">
+      <span id="demo-strip-text"><strong>로컬 모드:</strong> 우리 스터디원끼리 바로 시작하거나, 예시 데이터로 4인 흐름을 미리 체험해 볼 수 있어요.</span>
+      <div class="demo-switch-group" id="demo-switch-group"></div>
+      <div style="display:flex; gap:5px; flex-wrap:wrap; margin-left:auto;">
+        <button type="button" class="mini-pill" id="btn-seed-demo">체험용 예시 채우기</button>
+        <button type="button" class="mini-pill" id="btn-reset-demo">초기화</button>
+      </div>
+    </div>
+
+    <!-- ==================== HOME: 1→6 VISUAL FLOW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-badge" id="hero-round-pill">1회차 · 준비 중</span>
+          <span class="hero-badge" id="hero-member-count">참여 1명</span>
+        </div>
+        <div style="font-size:11.5px; font-weight:800; color:#c7d2fe; letter-spacing:0.04em; margin-top:10px;">지금 할 일</div>
+        <div class="hero-title" id="hero-next-title" style="margin-top:2px;">1단계: 기초 사전공부 훑어보기</div>
+        <div class="hero-schedule" id="hero-schedule-line">📅 아직 정해진 일정이 없어요 · 2단계에서 우리끼리 후보를 올려 보세요</div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn" id="hero-cta-btn" data-go="step1" style="background:#ffffff; color:#312e81; border-color:#ffffff; min-height:42px; padding:8px 16px;">바로 시작하기 →</button>
+        </div>
+        <div class="hero-members">
+          <span id="hero-members-label">입장한 스터디원</span>
+          <div class="member-chips-dark" id="hero-member-chips"></div>
+        </div>
+      </div>
+
+      <div class="flow-header">
+        <h2>우리 스터디 6단계</h2>
+        <span id="home-flow-summary">1 → 6 순서대로</span>
+      </div>
+
+      <div class="step-flow">
+        <!-- Step 1 -->
+        <button class="step-card" type="button" data-go="step1">
+          <div class="step-num" id="home-num-1">1</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">만나기 전 사전 공부</span>
+              <span class="step-badge teal" id="home-b1">0/7 완료</span>
+            </div>
+            <div class="step-desc">논술 기초 핵심 7개 모듈, 필요할 때 언제든 다시 보기</div>
+            <div class="step-progress"><div id="home-p1" style="width:0%"></div></div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+
+        <!-- Step 2 -->
+        <button class="step-card" type="button" data-go="step2">
+          <div class="step-num" id="home-num-2">2</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">일정 · 장소 함께 정하기</span>
+              <span class="step-badge indigo" id="home-b2">후보 없음</span>
+            </div>
+            <div class="step-desc" id="home-d2">원하는 날짜·장소를 올리고 투표해 확정해요</div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+
+        <!-- Step 3 -->
+        <button class="step-card" type="button" data-go="step3">
+          <div class="step-num" id="home-num-3">3</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">이번 회차 주제 · 예습</span>
+              <span class="step-badge" id="home-b3">준비</span>
+            </div>
+            <div class="step-desc" id="home-d3">주제 확인하고 핵심 5줄만 가볍게 메모해 오기</div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+
+        <!-- Step 4 -->
+        <button class="step-card highlight" type="button" data-go="step4">
+          <div class="step-num" id="home-num-4">4</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">현장 60분 집필 &amp; 첨삭 보내기</span>
+              <span class="step-badge amber" id="home-b4">보낸 첨삭 0건</span>
+            </div>
+            <div class="step-desc">타이머 켜고 손글씨 집필 · 동료 첨삭 &amp; AI 2차 첨삭 도우미</div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+
+        <!-- Step 5 -->
+        <button class="step-card" type="button" data-go="step5">
+          <div class="step-num" id="home-num-5">5</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">내 첨삭함 &amp; 복습</span>
+              <span class="step-badge rose" id="home-b5">받은 첨삭 0건</span>
+            </div>
+            <div class="step-desc" id="home-d5">동료 첨삭과 개인 AI 첨삭 메모를 나란히 복습해요</div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+
+        <!-- Step 6 -->
+        <button class="step-card loop" type="button" data-go="step6">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <div class="step-title-row">
+              <span class="step-title">다음 회차 열기</span>
+              <span class="step-badge" id="home-b6">반복</span>
+            </div>
+            <div class="step-desc" id="home-d6">지난 기록은 보관하고 새 회차 일정부터 다시 시작해요</div>
+          </div>
+          <span class="step-arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 1: 7 FOUNDATION MODULES ==================== -->
+    <section id="view-step1" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">1단계 · 만나기 전 사전 공부</span>
+          <h1 class="step-page-title">논술 기초 커리큘럼 (7개 모듈)</h1>
+          <p class="step-page-sub">언제든 다시 돌아와 복습할 수 있습니다. 각 모듈을 끝낸 뒤 완료 표시를 눌러 주세요.</p>
+        </div>
+        <span class="tag teal" id="s1-progress-tag">0 / 7 완료</span>
+      </div>
+
+      <div class="mod-chips" id="mod-chip-bar"></div>
+
+      <!-- Module 1 -->
+      <div class="mod-panel" id="mod-panel-m1">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 1 · 약 12분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m1" id="btn-done-m1">○ 완료 표시</button>
+          </div>
+          <h3>논술의 본질과 시험용 글쓰기 기본기</h3>
+          <p>채점자가 단박에 핵심을 파악하는 명확성, 구성력, 독해법, 평가의 10요소를 익힙니다.</p>
+
+          <h4>1. 시험용 글쓰기 8대 핵심 원칙</h4>
+          <div class="callout indigo">
+            <strong class="c-title">① 명확성이 미덕</strong>
+            궁금함과 찜찜함을 남기지 않고, 짐작하지 않아도 단박에 핵심 메시지가 파악되는 쉽고 명쾌한 글이 선택받습니다.<br />
+            <strong>핵심:</strong> ‘깊은 생각’보다 <strong>‘정리된 생각’</strong>을 보여주세요. &nbsp;|&nbsp; <strong>원칙:</strong> 반복은 감점(-), 변주는 가점(+)
+            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:13px;">
+              <strong>주제 좁히기 훈련 예시</strong><br />
+              (출산율을 높이기 위해) 정부가 나서야 한다.<br />
+              → 육아 휴직 제도를 개선해야 한다.<br />
+              → <strong>현행 1년인 육아 휴직 기간을 3년으로 늘려야 한다.</strong>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li><strong>② 글감은 노력의 영역:</strong> 신문, 책, 영화 등 정보의 바다에서 글맛을 살리는 재료를 꾸준히 확보합니다.</li>
+            <li><strong>③ 문장력보다 구성력:</strong> 문단 총 개수, 각 문단의 역할, 가장 돋보여야 할 글감의 위치를 먼저 전략적으로 배치합니다.</li>
+            <li><strong>④ 기출이 가이드:</strong> 출제자가 중요하다고 생각하는 문제가 출제됩니다. 다년간 기출의 경향성을 분석해 예상 답안지를 많이 써볼수록 유리합니다.</li>
+            <li><strong>⑤ 손과 머리의 팀워크:</strong> 손의 속도에 맞춰 생각의 속도를 제어합니다. 개요 단계에서 각 문단의 주제문, 사례·통계까지 메모로 모두 적어두고 시작해 대규모 수정을 막습니다. 시험 시간에 맞춰 매일 손으로 쓰는 연습이 글쓰기 모드로 전환시켜 줍니다.</li>
+            <li><strong>⑥ 최악의 글은 동문서답:</strong> 아래 3가지 유형을 피하고 요구사항을 빠짐없이 고르게 서술합니다.</li>
+            <li><strong>⑦ 논술로 보려는 두 가지:</strong> 무엇을 설득하는지(의견 자체의 <strong>차별성</strong>) / 어떻게 설득하는지(관철시키는 <strong>설득력</strong>).</li>
+            <li><strong>⑧ 첨삭의 기준:</strong> 논술은 <strong>가독성 · 일관성 · 독창성</strong> (작문은 독창성 · 흡인력).</li>
+          </ul>
+
+          <h4>2. 피해야 할 3대 최악의 답안</h4>
+          <div class="callout rose">
+            <ul class="clean-list" style="margin:0;">
+              <li><strong>지식 자랑형:</strong> 논제와 무관하게 아는 개념만 나열하는 글</li>
+              <li><strong>양비론형:</strong> 채점자가 보는 것은 의견 자체가 아니라 ‘의견의 설득력’입니다. 양극단을 모두 긍정하면 반론의 여지가 사라져 설득력을 잃습니다.</li>
+              <li><strong>‘뭉개고 보자’형:</strong> 출제자의 여러 요구사항 중 한 군데만 파고들고 나머지를 건너뛰는 글. 한쪽으로 치우치지 말고 고르게 서술해야 합니다.</li>
+            </ul>
+          </div>
+
+          <h4>3. 문제 3회 독해법 &amp; 2W1H 전략</h4>
+          <div class="callout">
+            <strong>1회: 문자 그대로 읽기 → 2회: 출제자 숨은 의도 → 3회: 요구사항 메모</strong>
+            <ul class="clean-list" style="margin-top:6px;">
+              <li><strong>What(무엇):</strong> 핵심 현상·이슈를 한 문장으로 특정</li>
+              <li><strong>Why(왜):</strong> 발생 원인·배경·메커니즘 설명</li>
+              <li><strong>How(어떻게):</strong> 앞으로의 파급효과 및 대응 방향 도출</li>
+            </ul>
+            <p class="muted" style="margin:4px 0 0;">※ 시각적 가독성: 답안지에 <strong>문단 나눔과 소제목</strong>을 적극 활용해 채점관이 구조를 한눈에 보게 하세요.</p>
+          </div>
+
+          <h4>4. 구성력을 단련하는 ‘글 해체 훈련’ 3단계</h4>
+          <p>잘 쓴 사설이나 우수 답안을 읽을 때 아래 순서로 거꾸로 개요를 뽑아 보면 구성력이 빠르게 붙습니다.</p>
+          <ol class="clean-list">
+            <li><strong>1단계 · 표시:</strong> 각 문단에 번호를 붙이고 문단별 핵심 문장(소주제문)을 찾아 밑줄 표시합니다.</li>
+            <li><strong>2단계 · 요약:</strong> 표시한 핵심 문장들을 한 줄로 요약해 순서대로 나열하여 개요를 도출합니다.</li>
+            <li><strong>3단계 · 관계 파악:</strong> 도출된 개요를 보며 각 문단의 역할과 문단 간 연결 관계를 분석합니다.</li>
+          </ol>
+
+          <h4>5. 논술의 핵심 10요소</h4>
+          <div class="grid-2">
+            <ol class="clean-list" style="margin:0;">
+              <li>문제의 파악</li>
+              <li>사실의 이해</li>
+              <li>해결의 능력 (설명·선택·규명·권고·비교·인과)</li>
+              <li>논지의 적절성 (창의성+보편성)</li>
+              <li>논의의 일관성 (주제·표기법·용어)</li>
+            </ol>
+            <ol class="clean-list" start="6" style="margin:0;">
+              <li>논거 제시의 적합성 (확실·풍부·대표성)</li>
+              <li>논증 방식의 타당성 (연역·귀납·유추·귀류법)</li>
+              <li>어휘의 정확성과 풍부성</li>
+              <li>문장의 정확성과 효율성 (감탄문·의문문·구어체 지양)</li>
+              <li>글의 단위성과 유기성</li>
+            </ol>
+          </div>
+          <div class="quiz-card" id="quiz-box-m1"></div>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="mod-panel" id="mod-panel-m2" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 2 · 약 15분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m2" id="btn-done-m2">○ 완료 표시</button>
+          </div>
+          <h3>초급자 ‘빼기’ 원칙과 감점 문장 클리닉</h3>
+          <p>더하는 것보다 먼저 덜어내는 것이 점수 상승의 지름길입니다. 감점 요인과 금지 표현을 정리했습니다.</p>
+
+          <h4>1. 초급자여, 6가지를 빼자</h4>
+          <details class="acc" open>
+            <summary>① 초고: 검열자를 내쫓되 분량은 반드시 엄수</summary>
+            <div class="acc-body">처음에는 첫 문장이나 문단 나누기를 고민하지 말고 자유롭게 쓰세요. 다만 <strong>분량만큼은 반드시 지킵니다</strong> (정해진 분량보다 초과하는 것은 괜찮으나, 미달은 절대 금지).</div>
+          </details>
+          <details class="acc" open>
+            <summary>② 감정을 빼자 (3단계 제거법)</summary>
+            <div class="acc-body">
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>1단계 (감정적 어휘 제거):</strong> 분노한다, 안타깝다, 부끄럽다, 슬프다, 우습다, 개탄스럽다</li>
+                <li><strong>2단계 (중립 위장 감정 표현 제거):</strong> 경악을 금치 못했다, 불만을 갖고 있다, 답답한 노릇이다, 황당한 일이다, 어처구니가 없다, 깡패와 다를 것이 없다</li>
+                <li><strong>3단계 (감정 호소 논리 제거):</strong> 사실·논리 대신 동정심이나 분노에 기대는 전개 자체를 삭제</li>
+              </ul>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>③ 단정을 빼자 (근거 없는 주장 삭제)</summary>
+            <div class="acc-body">초안에서 <strong>~해야 한다, ~가 필요하다, ~가 옳다, ~가 바람직하다</strong> 문장을 모두 찾은 뒤 앞뒤에 근거 문장이 있는지 확인합니다. 근거가 없다면 <strong>근거를 보강하거나 주장 문장을 삭제</strong>하세요.</div>
+          </details>
+          <details class="acc">
+            <summary>④ 기승전결을 빼자 (두괄식 훈련)</summary>
+            <div class="acc-body">
+              <p><strong>문단 안 두괄식:</strong> [주장] → [근거1] → [근거1-1 추가]<br />
+              예시: [주장] 대형마트 규제 정책은 재래시장을 살리는 데 실효성이 없다. → [근거1] 한 달에 두 번 문을 닫았지만 소비자는 재래시장으로 발길을 돌리지 않았다. → [근거1-1] 실제 국감에서도 의무휴업일 시행 이후 재래시장 매출이 되레 감소했다는 사실이 드러났다.</p>
+              <p><strong>글 전체 두괄식:</strong> 주장+근거1 → 근거2 → 근거3 (가장 중요하고 설득력 높은 근거부터 앞쪽에 배치)</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>⑤ 딴소리를 빼자</summary>
+            <div class="acc-body">없어도 문맥이 통하면 과감히 지웁니다. 모두가 아는 뻔한 말(예: “최근 OOO이 논란이 되고 있다.”)도 빼서 밀도를 높입니다.</div>
+          </details>
+          <details class="acc">
+            <summary>⑥ 반복을 빼자 (“편하게 쓰면 독자는 불편하다”)</summary>
+            <div class="acc-body">단어 반복과 <strong>‘것’ 남발</strong>은 구체성과 리듬을 잃게 만듭니다. 변주를 통해 핵심 메시지 하나를 강하게 각인하세요.<br />
+            예시: 같은 메시지를 ‘인사는 통합의 첫 단추였다’ → ‘인사가 통합으로 가는 고속도로인 이유다’처럼 문장 표현을 변주해 반복을 피합니다.</div>
+          </details>
+
+          <h4>2. 5대 핵심 감점 요인</h4>
+          <ol class="clean-list">
+            <li><strong>답안지를 꽉 채워도 탈락:</strong> 길이보다 내용·요구사항·유의사항 충족이 우선입니다.</li>
+            <li><strong>문제 오독 → 논점 일탈:</strong> 제시문 경중도를 파악하고 키워드·세부 키워드 누락을 막아야 합니다.</li>
+            <li><strong>서론만 거창한 용두사미:</strong> 서·본·결 기능과 적정 분량, 논증법을 지켜야 합니다.</li>
+            <li><strong>논거 없는 주장 (“논술에서 논증이 8할”):</strong> ‘~해야 한다’, ‘~가 필요하다’ 앞뒤의 이유·근거를 반드시 점검합니다.</li>
+            <li><strong>애매모호한 표현:</strong> 구체성 ≠ 긴 문장. 문장이 길어질수록 주어·술어 관계가 흐려집니다.</li>
+          </ol>
+
+          <h4>3. 서론 · 결론 금지 표현 사전</h4>
+          <div class="grid-2">
+            <div class="callout warn" style="margin:0;">
+              <strong class="c-title">서론에서 피할 표현</strong>
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>직설적 예고:</strong> ~에 대하여 알아보자 / ~에 대하여 논해보겠다 / ~에 대하여 살펴보면 다음과 같다</li>
+                <li><strong>주관적 표현:</strong> 나, 내 생각에는, ~라는 생각이 든다, ~인 것 같다, ~라고 생각한다</li>
+                <li><strong>의도적 인과 노출:</strong> 왜냐하면 ~ 때문이다 (나열 금지)</li>
+                <li>식상한 속담·격언 남용 및 본론 사례 미리 소진</li>
+              </ul>
+            </div>
+            <div class="callout rose" style="margin:0;">
+              <strong class="c-title">결론에서 피할 표현</strong>
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>자신감 부족·추측:</strong> ~라고 생각한다 / ~일지도 모른다 / ~는 아닐지 / ~것 같다</li>
+                <li><strong>새 문제 추가:</strong> 본론에서 다루지 않은 새로운 쟁점을 결론에서 갑자기 꺼내기 금지</li>
+                <li><strong>단순 복붙 요약:</strong> 본론 문장을 그대로 되풀이하기 금지 (변주 필수)</li>
+                <li><strong>독선적 어조:</strong> 당당하게 끝맺되 겸손하고 균형 있게 마무리</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4>4. 자주 감점되는 문장 Before → After 4쌍</h4>
+          <p class="muted" style="margin-bottom:4px;"><strong>① 서론에 본론 사례·해법 미리 소진</strong></p>
+          <div class="ba-grid">
+            <div class="ba-box before"><div class="ba-label">BEFORE (아쉬운 문장)</div>디지털 금융 사고가 늘고 있어 FDS 고도화와 다크패턴 규제, 공동점포 확대가 필요하며 특히 고령층 피해 구제가 시급하다.</div>
+            <div class="ba-box after"><div class="ba-label">AFTER (고친 문장)</div>비대면 거래 확산으로 정보 비대칭과 금융사고가 커지고 있다. 본 글은 핵심 원인을 짚고 실효적 보호 방안을 세 가지 측면에서 살펴본다.</div>
+          </div>
+          <p class="muted" style="margin-bottom:4px;"><strong>② 제시문 문구 그대로 복사</strong></p>
+          <div class="ba-grid">
+            <div class="ba-box before"><div class="ba-label">BEFORE (아쉬운 문장)</div>제시문 (가)에서 말하듯 "비대면 금융서비스의 급격한 확장으로 소비자의 합리적 선택이 저해되는 현상"이 나타나고 있다.</div>
+            <div class="ba-box after"><div class="ba-label">AFTER (고친 문장)</div>디지털 채널 중심으로 거래가 이동하면서 이용자가 상품 위험을 충분히 비교·판단하지 못하는 구조적 한계가 드러나고 있다.</div>
+          </div>
+          <p class="muted" style="margin-bottom:4px;"><strong>③ 근거 없는 추상적 주장</strong></p>
+          <div class="ba-grid">
+            <div class="ba-box before"><div class="ba-label">BEFORE (아쉬운 문장)</div>금융당국과 기업이 함께 노력해 감독과 소비자 교육을 더욱 강화해야 한다.</div>
+            <div class="ba-box after"><div class="ba-label">AFTER (고친 문장)</div>금융당국은 반기별 다크패턴 점검 결과를 공시하고, 금융회사는 가입 전 핵심 위험 요약 화면을 의무화해 실질적 인지율을 높여야 한다.</div>
+          </div>
+          <p class="muted" style="margin-bottom:4px;"><strong>④ 긴 호흡 · 주어/서술어 호응 오류</strong></p>
+          <div class="ba-grid">
+            <div class="ba-box before"><div class="ba-label">BEFORE (아쉬운 문장)</div>이러한 환경의 변화는 금융회사가 비용 절감에만 집중하면서 소비자 보호가 미흡해지고 결국 신뢰를 잃는 문제로 이어질 필요가 있다.</div>
+            <div class="ba-box after"><div class="ba-label">AFTER (고친 문장)</div>금융회사가 비용 절감에만 집중하면 보호 수준이 떨어지기 쉽다. 이는 결국 시장 전반의 신뢰 저하로 이어진다.</div>
+          </div>
+          <div class="quiz-card" id="quiz-box-m2"></div>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="mod-panel" id="mod-panel-m3" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 3 · 약 18분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m3" id="btn-done-m3">○ 완료 표시</button>
+          </div>
+          <h3>중급자 ‘더하기’ 원칙과 OREO · 논증 설계</h3>
+          <p>서·본·결 황금비율, 문단 구조 선택 기준, 근거 제시 4법, 숫자·비유·수미상관 활용법을 익힙니다.</p>
+
+          <h4>1. 형식과 황금비율</h4>
+          <p><strong>서론 : 본론 : 결론 = 1.3 : 2 : 0.7</strong> (답안지를 미리 이 비율로 분할하면 분량 균형이 무너지지 않습니다).</p>
+          <div class="ratio-bar">
+            <div style="flex:1.3; background:#6366f1;">서론 1.3</div>
+            <div style="flex:2; background:#0d9488;">본론 2.0</div>
+            <div style="flex:0.7; background:#f59e0b;">결론 0.7</div>
+          </div>
+          <div class="callout">
+            <ul class="clean-list" style="margin:0;">
+              <li><strong>1,000자 답안 연필 분할:</strong> 서론 200자 · 본론1(핵심) 400자 · 본론2 300자 · 결론 100자</li>
+              <li><strong>1,600~1,800자 표준 분할:</strong> 서론 200자 · 본론1~3 각 400자 · 결론 200~250자</li>
+              <li>※ 700자 미만 단문 논제는 서론 생략 후 바로 핵심 주장 시작</li>
+              <li><strong>기본 4문단 골격:</strong> 찬반형(1.서론 / 2.주장+제일 센 근거 / 3.두 번째 근거 or 제일 센 반론 재반박 / 4.결론) · 해결형(1.서론 / 2.현상의 원인 / 3.해결 방안 / 4.결론)</li>
+            </ul>
+          </div>
+
+          <h4>2. 서론 · 본론 · 결론 작성 기술</h4>
+          <details class="acc" open>
+            <summary>서론 (내 글의 예고편) — 6가지 시작 방법 &amp; 원칙</summary>
+            <div class="acc-body">
+              <p><strong>원칙:</strong> 첫 문장은 짧고 분명한 명제형(현재형 종결어미)으로 시작하고, 핵심 메시지는 전부 공개하지 않습니다. 논리 흐름: <strong>자료 제시 → 문제의 발견 → 관점의 표명</strong>.</p>
+              <ul class="clean-list">
+                <li><strong>① 상황 제시:</strong> 현재 벌어지는 현상·이슈로 관심 유도</li>
+                <li><strong>② 정의:</strong> 핵심 개념의 사전적·개인적 정의(어설픈 정의 주의)</li>
+                <li><strong>③ 비유:</strong> 일상적 대상으로 특별한 의미 부여·강조</li>
+                <li><strong>④ 인용:</strong> 속담·격언·명언(인용 이유 명시, 식상함 주의)</li>
+                <li><strong>⑤ 숫자(통계):</strong> 금융 논술에서 빈번(대표 수치 1개만)</li>
+                <li><strong>⑥ 문제제기:</strong> 현 정책·현상의 실효성에 의문 던지며 진입</li>
+              </ul>
+              <p class="muted"><strong>서론 Tip 2가지:</strong> ① 본론에서 쓸 사례·근거를 서론에서 미리 다 소진하지 않기 ② 제시문·논제를 그대로 베끼지 말고 동의어·상위 개념으로 바꿔 쓰기.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>본론 — 질문법, 전개 원칙 &amp; 전환 어구</summary>
+            <div class="acc-body">
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>질문 활용법:</strong> “~란 무엇인가?”, “왜 중요한가?”, “당국은 어떻게 대응해야 하는가?”, “금융기관은 어떻게 대응해야 하는가?”처럼 <strong>‘왜?’·‘어떻게?’</strong>에 답을 달아 엮습니다.</li>
+                <li><strong>전개 순서:</strong> 제일 중요한 주장·논거 먼저 / 대립 입장 선택 시 <strong>상대 입장 비판 먼저 → 내 입장 옹호</strong> / 큰 문제→작은 문제, 일반→특수, 추상→구체 / 대립 두 쟁점은 동일 길이로 배치.</li>
+                <li><strong>전환 어구 예시:</strong> “한국과 똑같이 해외에서도 이 문제는 ~”, “이 명제에 대립되는 의견들은 ~”</li>
+                <li><strong>주의:</strong> 본론에서는 비유·상징 등 함축적 표현을 삼가고, 추상어는 구체 용어로 풀이합니다.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>결론 — 5가지 마무리 방법 &amp; 필요사항</summary>
+            <div class="acc-body">
+              <p><strong>5가지 마무리:</strong> ① 요약(변주) ② 인용(명언·격언의 명당) ③ 비유(문학적 여운) ④ 나의 입장 명시(애매함 없이 단호히) ⑤ 해결방안 제시(방안 요구 논제는 본론에 쓰고, 원인분석형에서는 마무리 방향으로 활용).</p>
+              <p><strong>중요도:</strong> 단순 요약보다 <strong>방향 제시 · 대안 제안 · 전망</strong>이 더 중요합니다. <em>“머리에 한 번 더 넣고, 가슴을 한 번 더 쳐주라.”</em> — 당당하되 독선적이지 않게(겸손).</p>
+            </div>
+          </details>
+
+          <h4>3. 단락 구성: OREO 맵 &amp; 두괄·미괄·양괄 선택 기준</h4>
+          <div class="callout teal">
+            <strong class="c-title">O · 주장 (소주제문) → R · 이유 (왜?) → E · 근거 (사례·수치) → O · 소결/제안</strong>
+            <div style="font-size:13px; margin-top:6px;">
+              <strong>[O]</strong> 우선 비대면 상품 가입 단계의 정보 비대칭을 줄이기 위해 핵심 위험 정보 표시 방식을 표준화해야 한다.<br />
+              <strong>[R]</strong> 모바일 화면은 공간이 좁고 절차가 짧아 소비자가 수수료나 원금 손실 가능성을 충분히 인지하지 못한 채 동의하기 쉽기 때문이다.<br />
+              <strong>[E]</strong> 실제로 해지 절차를 복잡하게 만들거나 추가 비용을 하단에 숨기는 다크패턴 설계가 반복되며 불완전판매 민원이 꾸준히 제기되고 있다.<br />
+              <strong>[O]</strong> 따라서 금융회사는 핵심 위험·비용을 첫 화면 상단에 배치하고, 감독당국은 반복 민원 유발 화면을 사전 점검하는 기준을 정립해야 한다.
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>구성 방식</th><th>구조</th><th>효과 및 주의점</th><th>추천 활용 상황</th></tr></thead>
+              <tbody>
+                <tr><td><strong>두괄식</strong></td><td>중심주장 + 뒷받침</td><td>가독성·명료성 우수 (뒷받침이 탄탄해야 함)</td><td>원인 분석, 핵심 방안 제시</td></tr>
+                <tr><td><strong>미괄식</strong></td><td>뒷받침 + 중심문장</td><td>궁금증 유발 (논점 이탈·불명료 주의)</td><td>배경 설명, 시간 흐름</td></tr>
+                <tr><td><strong>양괄식</strong></td><td>중심문장 앞·뒤</td><td>강조 효과 (똑같이 쓰면 중복 감점 → <strong>변주 필수</strong>)</td><td>가장 힘주고 싶은 대안·제언</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>4. 논증 기법과 좋은 근거의 4요건</h4>
+          <div class="grid-2">
+            <div class="callout" style="margin:0;">
+              <strong class="c-title">논증 기본 4요소 &amp; 근거 제시 4법</strong>
+              <p style="font-size:13px;">주장 + 이유 + <strong>근거(누락 시 치명적 감점)</strong> + 숨은 전제</p>
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>실증:</strong> 확실한 증거·통계로 증명</li>
+                <li><strong>예증:</strong> 잘 알려진 실례로 증명(반론 여지 최소화)</li>
+                <li><strong>반증:</strong> 반대 근거로 상대 주장의 허점 지적</li>
+                <li><strong>추론/대증식:</strong> 삼단논법 틀에서 전제1+증거1, 전제2+증거2 → 결론</li>
+              </ul>
+            </div>
+            <div class="callout" style="margin:0;">
+              <strong class="c-title">좋은 근거의 4요건</strong>
+              <ul class="clean-list" style="margin:0;">
+                <li><strong>주제 관련성:</strong> 질문이 묻는 쟁점과 직접 연결</li>
+                <li><strong>객관성:</strong> 감상·소견 대신 공식 수치·제도·사실 사용</li>
+                <li><strong>사실 일치:</strong> 제도 명칭·시행 시점·자율/의무 범위 정확</li>
+                <li><strong>일반성·대표성:</strong> 단일 특수 사례 대신 구조적 경향 선택</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4>5. 글의 완성도를 높이는 6가지 양념</h4>
+          <div class="callout indigo">
+            <strong class="c-title">① 숫자(통계) 5원칙 — “논리로 설득하고, 숫자로 확인 사살하라.”</strong>
+            <ul class="clean-list" style="margin:0;">
+              <li>서론에서는 되도록 회피 / 한 문단에 1회 이상 사용 금지</li>
+              <li>핵심 파트에 존재감 있게 배치</li>
+              <li>통계만 던지지 말고 쉬운 문장으로 풀어쓰기(<strong>AS 작업</strong>)</li>
+              <li>출처 명시 및 <strong>% 와 %p 엄격 구별</strong></li>
+            </ul>
+          </div>
+          <ul class="clean-list">
+            <li><strong>② 사례:</strong> 신문 칼럼(과거 사례), 너무 멀지 않은 해외 사례, ‘외신이 본 한국’</li>
+            <li><strong>③ 비유:</strong> 딱딱한 개념↔일상적 대상. <strong>서론·결론에만</strong> 사용</li>
+            <li><strong>④ 재미(=새로움):</strong> 영화·소설 등 말랑한 글감은 서론에 배치</li>
+            <li><strong>⑤ 명언:</strong> 누구 말인지 밝히고 짧게, <strong>결론 명당</strong> (명언 봇 금지)</li>
+            <li><strong>⑥ 수미상관:</strong> “키워드는 반복하고, 문장은 변주하라.”</li>
+            <li><strong>논술 노트 정리 3원칙:</strong> ① 실전 활용에 최적화된 형태로 정리 ② ‘내 말’로 다시 쓰기 ③ 출처(시점 포함) 명확히 기재</li>
+          </ul>
+          <div class="quiz-card" id="quiz-box-m3"></div>
+        </div>
+      </div>
+
+      <!-- Module 4 -->
+      <div class="mod-panel" id="mod-panel-m4" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 4 · 약 12분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m4" id="btn-done-m4">○ 완료 표시</button>
+          </div>
+          <h3>상급자 ‘비틀기’ 전략과 유형별 표준 구조</h3>
+          <p>남들과 차별화되는 관점을 만드는 3·3 소거법과 6가지 논술 유형별 전개 틀을 익힙니다.</p>
+
+          <h4>1. 상급자여, 고정관념을 비틀자</h4>
+          <div class="callout indigo">
+            <strong class="c-title">‘3 · 3 소거법’</strong>
+            처음 <strong>3분 동안</strong> 떠오른 뻔한 아이디어로 쓰지 않고, 가장 먼저 떠오른 <strong>글감 3개는 지우고</strong> 그다음 아이디어를 꺼내 차별성을 확보합니다.
+          </div>
+          <ul class="clean-list">
+            <li><strong>팩트 &amp; 통계 비틀기:</strong> 같은 팩트도 다른 측면에서 재해석하세요. 특히 상대방이 근거로 삼을 법한 <strong>핵심 통계의 허점</strong>(사소한 통계 제외)을 짚으면 설득력이 크게 올라갑니다.</li>
+            <li><strong>평소 훈련법:</strong> 일부러 ‘딴지 거는’ 글 골라 읽기 / 연관성 떨어지는 두 단어를 ‘말이 되게’ 연결해 보기.</li>
+            <li><strong>패턴 A (개념 재정의 · 반례형):</strong> 통념 전복으로 도입 → 대립 개념의 재정의(위계적 vs 설득적 등) → 역사적 반례 제시 → 강렬한 한 단어로 여운 마무리.</li>
+            <li><strong>패턴 B (핵심 비유 관통형):</strong> 서론에서 잡은 비유 키워드(예: ‘따라잡기’ vs ‘뛰어넘기’)를 본론 3대 과제 병렬 전개 내내 관통시키고, 결론에서 수미상관으로 회수.</li>
+          </ul>
+
+          <h4>2. 논술 유형별 표준 구조 (클릭해 선택)</h4>
+          <div class="seg-tabs" id="type-tab-bar"></div>
+          <div class="callout" id="type-tab-body" style="margin:0;"></div>
+          <div class="quiz-card" id="quiz-box-m4"></div>
+        </div>
+      </div>
+
+      <!-- Module 5 -->
+      <div class="mod-panel" id="mod-panel-m5" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 5 · 약 18분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m5" id="btn-done-m5">○ 완료 표시</button>
+          </div>
+          <h3>경제·경영 공통 프레임 &amp; 실전 이슈 패턴</h3>
+          <p>모든 금융공기업 논제에 바로 적용하는 4축 결합 프레임과 10대 답안 패턴입니다.</p>
+
+          <h4>1. 경제·경영 공통 4축 결합 프레임</h4>
+          <div class="grid-2">
+            <div class="callout" style="margin:0;">
+              <strong class="c-title">① 경제학 메커니즘</strong>
+              금리 파급경로, 수요·공급, 정보비대칭, 역선택·도덕적 해이, 외부효과, 시스템 리스크, 신용할당, 구축효과를 인과관계로 연결합니다.
+            </div>
+            <div class="callout" style="margin:0;">
+              <strong class="c-title">② 경영 · 거버넌스 · 공공성</strong>
+              리스크관리, 내부통제, 건전성 vs 수익성, 대리인 문제, 지배구조, 이해상충, ESG·데이터 거버넌스, 소비자 자기결정권 관점을 결합합니다.
+            </div>
+            <div class="callout warn" style="margin:0;">
+              <strong class="c-title">③ 반대 논리 · 트레이드오프</strong>
+              효율 vs 형평, 안정 vs 성장/혁신, 단기 vs 장기 상충관계, 풍선효과, 획일 규제의 부작용을 정면으로 다룹니다.
+            </div>
+            <div class="callout teal" style="margin:0;">
+              <strong class="c-title">④ 근거 수치 + 정책·기관 역할 연결</strong>
+              출처·시점이 분명한 핵심 지표 1~2개를 배치하고, 막연한 “정부 노력” 대신 해당 정책 수단·기관의 고유 기능과 범위로 마무리합니다.
+            </div>
+          </div>
+
+          <h4>2. 실전 10대 이슈 전이 가능 답안 구조 패턴</h4>
+          <p class="muted">이슈 자체가 아니라 ‘어떤 논리 틀로 쪼개고 마무리하는지’를 내 답안 템플릿으로 가져가세요.</p>
+          <div id="issue-patterns-list"></div>
+
+          <h4>3. 공통 핵심 주제군 8개 &amp; 기출 6선 힌트 &amp; 연습 논제 15선</h4>
+          <div class="seg-tabs" id="topic-filter-bar"></div>
+          <div id="topic-filter-body"></div>
+          <div class="quiz-card" id="quiz-box-m5"></div>
+        </div>
+      </div>
+
+      <!-- Module 6 -->
+      <div class="mod-panel" id="mod-panel-m6" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 6 · 실전 도구</span>
+            <button type="button" class="btn sm" data-toggle-mod="m6" id="btn-done-m6">○ 완료 표시</button>
+          </div>
+          <h3>현장 60분 손글씨 시간 배분 &amp; 답안지 분량 분할</h3>
+          <p>실제 시험과 동일하게 무조건 손글씨 + 타이머 조건으로 개요→집필→퇴고 리듬을 체화합니다.</p>
+
+          <div class="callout indigo">
+            <strong class="c-title">개요 작성 6단계 (첫 10분)</strong>
+            <ol class="clean-list" style="margin:0;">
+              <li>떠오르는 생각·주장·논거·예시를 가능한 한 <strong>완결된 문장</strong>으로 메모합니다.</li>
+              <li>연관 내용을 묶고 중복을 지우며 본론 문단 수를 결정합니다. (<strong>제일 중요한 논거를 본론 첫 문단에 배치</strong>)</li>
+              <li>서론은 거의 완성된 문장으로 잡아둡니다. (팁: 본론을 먼저 쓰고 서론을 점검·다듬는 방식도 가능)</li>
+              <li>각 문단 목표 분량을 답안지 여백에 <strong>연필로 미리 표시</strong>합니다.</li>
+              <li>사례·통계·키워드를 메모에 확정해 중간 대규모 수정을 방지합니다.</li>
+              <li>본론에 없는 새 문제는 결론에 절대 넣지 않습니다.</li>
+            </ol>
+          </div>
+
+          <h4>목표 글자수별 답안지 분량·시간 배분 계산기</h4>
+          <div class="seg-tabs" id="m6-char-tabs"></div>
+          <div class="callout" id="m6-char-body" style="margin:0;"></div>
+          <p class="muted" style="margin-top:8px;">※ 현장 60분 실전 타이머(20분·10분 모드 포함)는 <strong>4단계 · 현장 60분 집필</strong> 화면에서 바로 실행할 수 있습니다.</p>
+          <button type="button" class="btn primary sm" style="margin-top:6px;" data-go="step4">4단계 실전 타이머 열기 →</button>
+          <div class="quiz-card" id="quiz-box-m6"></div>
+        </div>
+      </div>
+
+      <!-- Module 7 -->
+      <div class="mod-panel" id="mod-panel-m7" style="display:none;">
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+            <span class="tag indigo">모듈 7 · 약 10분</span>
+            <button type="button" class="btn sm" data-toggle-mod="m7" id="btn-done-m7">○ 완료 표시</button>
+          </div>
+          <h3>자가 점검 체크리스트 &amp; 교차 첨삭 기준표</h3>
+          <p>점수 매기기 없이, 강점·보완 방향·각자의 생각을 나누기 위한 22개 점검 항목과 4가지 질적 첨삭 관점입니다.</p>
+
+          <div class="btn-row" style="justify-content:space-between; margin-top:12px;">
+            <h4 style="margin:0;">1. 사전 습관 &amp; 개요 점검 (6항목)</h4>
+            <span class="tag teal" id="pre-check-count">0 / 6</span>
+          </div>
+          <div id="pre-checklist-box" style="margin-top:8px;"></div>
+
+          <div class="btn-row" style="justify-content:space-between; margin-top:14px;">
+            <h4 style="margin:0;">2. 퇴고 · 첨삭 16대 핵심 체크리스트</h4>
+            <span class="tag teal" id="post-check-count">0 / 16</span>
+          </div>
+          <div id="post-checklist-box" style="margin-top:8px;"></div>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn sm" id="btn-reset-checks">체크리스트 초기화</button>
+          </div>
+
+          <h4>3. 4가지 질적 상호첨삭 관점 (점수 없음)</h4>
+          <p class="muted">숫자로 평가하지 않고, 아래 4가지 관점에서 잘된 점과 보완하면 좋을 방향을 편하게 나눠 보세요. 체크한 항목은 내 집중 관점으로 저장됩니다.</p>
+          <div id="viewpoint-box"></div>
+
+          <h4>4. 좋은 교차 피드백 Before → After</h4>
+          <div class="ba-grid">
+            <div class="ba-box before"><div class="ba-label">BEFORE (막연한 평)</div>“본론 2가 좀 어색한 것 같아요.” / “전체적으로 잘 썼어요.” (고칠 위치와 대체 방향이 없음)</div>
+            <div class="ba-box after"><div class="ba-label">AFTER (구체적 코멘트)</div>“본론 2 △ — 이유: 주장·이유는 자연스러우나 구체 근거가 비어 있음 / 대체 방향: 공식 피해 통계나 제도 기준 한 줄만 보태면 단단해짐.”</div>
+          </div>
+          <div class="quiz-card" id="quiz-box-m7"></div>
+        </div>
+      </div>
+
+      <div class="step-nav-footer" id="s1-nav-footer"></div>
+    </section>
+
+    <!-- ==================== STEP 2: SCHEDULE & PLACE VOTING ==================== -->
+    <section id="view-step2" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">2단계 · 다음 일정 · 장소 합의</span>
+          <h1 class="step-page-title"><span id="s2-round-title">1회차</span> 날짜 · 시간 · 스터디룸 투표</h1>
+          <p class="step-page-sub">고정 요일 없이, 멤버들 일정이 맞는 날을 자유롭게 올리고 투표해 확정하세요.</p>
+        </div>
+        <span class="tag indigo" id="s2-member-pill">참여 4명</span>
+      </div>
+
+      <div id="s2-confirmed-banner" class="callout teal" style="display:none;"></div>
+
+      <div id="s2-options-list"></div>
+
+      <div class="card">
+        <h3>+ 일정·장소 후보 제안하기</h3>
+        <form id="form-add-schedule">
+          <div class="grid-2">
+            <div class="field">
+              <label for="sched-date">날짜</label>
+              <input id="sched-date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="sched-time">시간</label>
+              <input id="sched-time" type="time" value="19:00" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sched-place">장소 / 스터디룸</label>
+            <input id="sched-place" type="text" placeholder="예: 모임 장소 / 스터디룸 이름" required />
+          </div>
+          <div class="field">
+            <label for="sched-memo">메모 (선택)</label>
+            <input id="sched-memo" type="text" placeholder="예: 대면 2시간, 60분 현장 집필 + 상호 첨삭" />
+          </div>
+          <button type="submit" class="btn primary block">+ 일정·장소 후보 제안하기</button>
+        </form>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" data-go="step1">‹ 1단계 사전 공부</button>
+        <button type="button" class="btn primary" data-go="step3">3단계 · 주제·자료 예습 ›</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: TOPIC, READINGS & PREP ==================== -->
+    <section id="view-step3" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">3단계 · 이번 회차 주제 · 공부 자료 · 예습</span>
+          <h1 class="step-page-title">주제 브리핑 &amp; 5줄 예습 메모</h1>
+          <p class="step-page-sub">사전 답안 작성 없이 핵심 수치·찬반 논거·입장 5줄만 가볍게 준비해 오세요.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn sm" id="btn-refresh-topics">↻ 자료 새로고침</button>
+          <button type="button" class="btn sm" id="btn-copy-topic">안내 복사</button>
+        </div>
+      </div>
+
+      <p class="muted" id="s3-sync-status" style="margin:-6px 0 10px;">공유 자료 상태 확인 중…</p>
+
+      <div id="s3-topic-body"></div>
+
+      <!-- Interactive Topic Editor (optional manual override) -->
+      <details class="acc" style="margin-bottom:12px;">
+        <summary>✏️ 이번 회차 주제 직접 입력 / 수정 (스터디룸 공유)</summary>
+        <div class="acc-body">
+          <form id="form-edit-topic">
+            <div class="field">
+              <label for="ed-topic-title">확정 논제</label>
+              <input id="ed-topic-title" type="text" placeholder="예: 가계부채 건전성 관리와 실수요자 금융 접근성 간 균형 방안" />
+            </div>
+            <div class="field">
+              <label for="ed-topic-bg">시사 배경</label>
+              <textarea id="ed-topic-bg" style="min-height:64px;" placeholder="논제가 대두된 배경을 2~3줄로 적어 주세요."></textarea>
+            </div>
+            <div class="field">
+              <label for="ed-topic-tips">60분 답안 구성 팁</label>
+              <input id="ed-topic-tips" type="text" placeholder="예: 서론(현황) → 본론1(원인) → 본론2(트레이드오프) → 본론3(대안) → 결론" />
+            </div>
+            <button type="submit" class="btn primary sm">이 회차 주제로 저장</button>
+          </form>
+        </div>
+      </details>
+
+      <!-- Self-check Flashcards -->
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="margin:0;">🃏 예습용 자습 카드</h3>
+          <span class="tag indigo" id="flash-counter">1 / 4</span>
+        </div>
+        <div id="flashcard-area"></div>
+        <div class="btn-row" style="justify-content:space-between; margin-top:10px;">
+          <button type="button" class="btn sm" id="btn-flash-prev">‹ 이전 카드</button>
+          <button type="button" class="btn sm" id="btn-flash-flip">정답 · 힌트 보기</button>
+          <button type="button" class="btn sm" id="btn-flash-next">다음 카드 ›</button>
+        </div>
+      </div>
+
+      <!-- Step 3 Round Mini Quiz (auto-loaded from essay_topics.json quizzes) -->
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:6px;">
+          <h3 style="margin:0;">🎯 예습 미니 퀴즈</h3>
+          <button type="button" class="btn sm" id="btn-reset-topic-quiz" style="display:none;">다시 풀기</button>
+        </div>
+        <div id="s3-topic-quiz-body">
+          <div class="muted">아직 등록된 회차 퀴즈가 없어요. 주제가 올라오면 함께 나타납니다.</div>
+        </div>
+      </div>
+
+      <!-- My 5-line Prep Memo (saved locally) -->
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:6px;">
+          <h3 style="margin:0;">📝 내 5줄 예습 메모 (이 기기에 자동 저장)</h3>
+          <span class="tag teal" id="prep-memo-saved">자동 저장</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">① 내 입장 1줄 ② 핵심 근거 1줄 ③ 핵심 수치(출처) ④ 반대 논리/부작용 ⑤ 정책·기관 역할</p>
+        <textarea id="s3-prep-memo" placeholder="여기에 5줄로 생각을 정리해 두세요. 완성된 답안은 현장에서 60분 손글씨로 작성합니다."></textarea>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" data-go="step2">‹ 2단계 일정·장소</button>
+        <button type="button" class="btn primary" data-go="step4">4단계 · 집필 &amp; 첨삭 보내기 ›</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: 60-MIN WRITE & SEND FEEDBACK ==================== -->
+    <section id="view-step4" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">4단계 · 현장 60분 집필 &amp; 상대방 첨삭 보내기</span>
+          <h1 class="step-page-title">실전 타이머 &amp; 동료 첨삭 전송</h1>
+          <p class="step-page-sub">상대방 이름을 한 번 탭해 첨삭을 작성하면, 상대방 폰의 5단계 첨삭함에 바로 도착합니다.</p>
+        </div>
+      </div>
+
+      <div class="rule-banner">
+        <span>✍️</span>
+        <span>매 회차 무조건 현장 60분 손글씨 실전 집필 (사전 집필 없음)</span>
+      </div>
+
+      <!-- Pinned Previous One-Line Improvement -->
+      <div class="callout indigo" id="s4-pinned-improve">
+        <strong class="c-title">📌 지난 회차 내 한 줄 개선점</strong>
+        <span id="s4-improve-text">아직 등록된 한 줄 개선점이 없습니다. 5단계 첨삭함에서 적어두면 집필 전에 바로 여기 표시됩니다.</span>
+      </div>
+
+      <!-- Embedded 60-Minute Timer -->
+      <div class="timer-box">
+        <div class="seg-tabs" style="justify-content:center; margin-top:0;">
+          <button type="button" class="timer-btn primary" data-tmode="60">60분 실전</button>
+          <button type="button" class="timer-btn" data-tmode="20">20분 워밍업</button>
+          <button type="button" class="timer-btn" data-tmode="10">10분 개요</button>
+        </div>
+        <div class="timer-stage-pill" id="timer-stage-label">대기 중 · 개요 10분부터 시작</div>
+        <div class="timer-display" id="timer-display">60:00</div>
+        <div class="timer-sub" id="timer-sub">10분 개요 · 45분 집필 · 5분 퇴고 (전자기기·검색 금지)</div>
+        <div class="timer-progress" id="timer-progress-bar"></div>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="timer-btn primary" id="btn-timer-start">▶ 시작</button>
+          <button type="button" class="timer-btn" id="btn-timer-pause">⏸ 일시정지</button>
+          <button type="button" class="timer-btn" id="btn-timer-reset">↺ 초기화</button>
+          <button type="button" class="timer-btn" id="btn-timer-mute">🔔 소리 ON</button>
+        </div>
+      </div>
+
+      <!-- Compact Pencil Layout Calculator -->
+      <details class="acc" style="margin-bottom:14px;">
+        <summary>📏 답안지 분량·시간 배분 계산기 열기 (1,000 / 1,200 / 1,600 / 1,800자)</summary>
+        <div class="acc-body">
+          <div class="seg-tabs" id="s4-char-tabs"></div>
+          <div id="s4-char-body"></div>
+        </div>
+      </details>
+
+      <!-- Peer Critique Form (Core Real-Time Feature) -->
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="margin:0;">💌 상대방 첨삭 보내기</h3>
+          <span class="tag teal" id="s4-sent-tally">보낸 첨삭 0/3명</span>
+        </div>
+        <p class="muted" style="margin-bottom:10px;">숫자 점수 없이, 질적 관점 태그와 구체적인 강점·보완 방향·추천 아이디어를 전해 주세요.</p>
+
+        <form id="form-send-feedback">
+          <div class="field">
+            <label>받는 사람 (한 번 탭해 선택)</label>
+            <div class="pill-row" id="recipient-pills"></div>
+            <div class="btn-row" style="margin-top:8px;">
+              <input id="fb-custom-recipient" type="text" placeholder="목록에 없는 멤버 이름 직접 입력" style="flex:1; min-width:160px;" />
+              <button type="button" class="btn sm" id="btn-add-recipient">추가</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>① 경제·경영 논리</label>
+            <textarea id="fb-c-logic" style="min-height:62px;" placeholder="예: 인과 사슬이나 핵심 개념 설명이 매끄러웠나? 비약된 문장은?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>② 균형·트레이드오프</label>
+            <textarea id="fb-c-balance" style="min-height:62px;" placeholder="예: 반대 논리·한계·부작용을 균형 있게 다뤘나?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>③ 정책·기관 역할 연결</label>
+            <textarea id="fb-c-role" style="min-height:62px;" placeholder="예: 제시한 수단·제언이 현실적 역할과 자연스럽게 이어졌나?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>④ 근거 수치·팩트</label>
+            <textarea id="fb-c-data" style="min-height:62px;" placeholder="예: 수치·사례가 정확하고 주장과 잘 맞물렸나?"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fb-strength">잘된 점 / 한마디</label>
+            <textarea id="fb-strength" style="min-height:64px;" placeholder="가장 좋았던 문장·포인트나 응원 코멘트"></textarea>
+          </div>
+
+          <div class="field">
+            <label>특히 눈에 띈 관점 태그 (선택 · 점수 없음)</label>
+            <div class="pill-row" id="fb-tag-pills"></div>
+          </div>
+
+          <div class="field">
+            <label>빠른 아쉬운 포인트 태그 (선택 · 1초 체크)</label>
+            <div class="pill-row" id="fb-pitfall-pills"></div>
+          </div>
+
+          <button type="submit" class="btn primary block" id="btn-submit-fb">상대방 첨삭함으로 보내기</button>
+        </form>
+      </div>
+
+      <!-- Sent Feedbacks This Round -->
+      <div class="card">
+        <h3>이번 회차에 내가 보낸 첨삭</h3>
+        <div id="s4-sent-list"></div>
+      </div>
+
+      <!-- Personal AI 2nd-Pass Critique Helper (Photo-first, Zero API keys, Zero brand names) -->
+      <div class="card" style="border-color:#c7d2fe; background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="margin:0;">📷 AI 2차 첨삭 (개인 보조)</h3>
+          <span class="tag indigo">사진 첨부 · 점수 없음</span>
+        </div>
+        <div class="callout indigo" style="margin:0 0 10px; font-size:13px;">
+          <div style="margin-bottom:6px;"><strong>① 쓴 손글씨 답안지 사진 찍기</strong><br /><span class="muted">빛 반사·잘림 없이 한 장에 정면 촬영</span></div>
+          <div><strong>② 아래 프롬프트 복사 → 사진이랑 같이 AI 채팅에 올려 점검받기</strong></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="btn primary block" id="btn-copy-ai-prompt-s4">📋 사진 첨삭용 프롬프트 복사</button>
+        </div>
+        <div class="muted" style="font-size:12px; margin-bottom:8px;">
+          자동 포함: 모듈 1~7 세부 기준 5대 섹션(경제·경영 논리 / 균형·트레이드오프 / 정책·기관 역할 / 근거 수치·팩트 / 구조·빼기·더하기·OREO·수미상관·금지 표현) + 점수·재작성·글자 추정 금지(<code>[판독 불가]</code> 표시)
+        </div>
+        <details class="acc" style="margin:0;">
+          <summary style="font-size:12.5px; min-height:38px; padding:8px 12px;">텍스트로 붙여넣고 싶을 때만 펼치기</summary>
+          <div class="acc-body">
+            <textarea id="s4-ai-draft" style="min-height:70px;" placeholder="텍스트가 있을 때만 선택 입력 (손글씨 사진으로 첨삭받을 때는 비워두세요)."></textarea>
+          </div>
+        </details>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" data-go="step3">‹ 3단계 주제·자료</button>
+        <button type="button" class="btn primary" data-go="step5">5단계 · 내 첨삭함 &amp; 복습 ›</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 5: MY INBOX & REVIEW ==================== -->
+    <section id="view-step5" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">5단계 · 내 첨삭함 &amp; 복습</span>
+          <h1 class="step-page-title"><span id="s5-my-name">나</span>의 첨삭함</h1>
+          <p class="step-page-sub">동료들이 내 폰으로 보내준 모든 첨삭이 회차별로 자동 정리됩니다.</p>
+        </div>
+        <span class="tag indigo" id="s5-total-count">받은 첨삭 0건</span>
+      </div>
+
+      <!-- Pinned Next Round Improvement Editor -->
+      <div class="card" style="border-color:#c7d2fe; background:linear-gradient(180deg,#ffffff 0%,#f5f7ff 100%);">
+        <h3 style="margin-bottom:4px;">📌 다음 회차 내 한 줄 개선점</h3>
+        <p class="muted" style="margin-bottom:8px;">여기에 적은 내용은 4단계 실전 타이머 상단에 자동으로 고정됩니다.</p>
+        <div class="btn-row">
+          <input id="s5-improve-input" type="text" placeholder="예: 본론 2에서 반대 논리와 부작용을 한 문단으로 꼭 짚기" style="flex:1; min-width:200px;" />
+          <button type="button" class="btn primary sm" id="btn-save-improve">저장</button>
+        </div>
+      </div>
+
+      <!-- Received Peer Critiques Grouped by Round -->
+      <div class="flow-header" style="margin-top:4px;">
+        <h2>스터디원 첨삭</h2>
+        <span class="muted" id="s5-peer-label">동료가 보낸 피드백</span>
+      </div>
+      <div id="s5-inbox-groups"></div>
+
+      <!-- Personal AI 2nd-Pass Critique Memo (stored separately from peer critiques) -->
+      <div class="card" style="border-color:#c7d2fe; background:linear-gradient(180deg,#ffffff 0%,#f5f7ff 100%); margin-top:14px;">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:6px;">
+          <h3 style="margin:0;">📷 내 개인 AI 첨삭 메모</h3>
+          <span class="tag teal" id="s5-ai-saved-tag">동료 첨삭과 별도 보관</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">① 손글씨 답안지 사진 찍기 → ② 프롬프트 복사해 사진과 함께 AI 채팅에 올려 받은 결과를 아래에 붙여넣으세요. (<span id="s5-ai-round-label">1회차</span>)</p>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="btn sm primary" id="btn-copy-ai-prompt-s5">📋 사진 첨삭용 프롬프트 복사</button>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="s5-ai-memo">받은 AI 2차 첨삭 붙여넣기 / 저장 (이 기기에 자동 저장)</label>
+          <textarea id="s5-ai-memo" style="min-height:110px;" placeholder="강점 2개, 보완할 점 2개, 한 줄 개선점 등 받은 내용을 여기에 붙여넣어 저장해 두세요."></textarea>
+        </div>
+      </div>
+
+      <!-- Backup & Export -->
+      <div class="card">
+        <h3>내 데이터 백업 · 내보내기</h3>
+        <p class="muted" style="margin-bottom:10px;">CSV 파일은 한글 엑셀에서 깨지지 않도록 UTF-8 BOM 형식으로 저장됩니다.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-export-json">백업 저장 (.json)</button>
+          <button type="button" class="btn teal" id="btn-export-csv">내 첨삭 내보내기 (.csv)</button>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" data-go="step4">‹ 4단계 집필·첨삭</button>
+        <button type="button" class="btn primary" data-go="step6">6단계 · 다음 회차 만들기 ›</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 6: NEXT ROUND (INFINITE LOOP) ==================== -->
+    <section id="view-step6" class="view">
+      <div class="step-page-head">
+        <div>
+          <span class="step-kicker">6단계 · 무한 반복 루프</span>
+          <h1 class="step-page-title">다음 회차 일정 · 장소 추가</h1>
+          <p class="step-page-sub">지난 회차의 확정 일정·주제·첨삭 기록은 안전하게 아카이브되며, 새 회차로 바로 이어집니다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center; padding:26px 18px; border-color:#c7d2fe; background:linear-gradient(180deg,#ffffff 0%,#eef2ff 100%);">
+        <div style="font-size:32px; margin-bottom:6px;">🔁</div>
+        <h3 style="font-size:19px; margin-bottom:6px;">다음 모임을 자유롭게 열어 보세요</h3>
+        <p style="max-width:420px; margin:0 auto 16px;">버튼을 누르면 <strong id="s6-next-round-label">2회차</strong>가 생성되고, 바로 <strong>2단계 일정 · 장소 투표 화면</strong>으로 이동합니다.</p>
+        <button type="button" class="btn dark" id="btn-create-next-round" style="min-height:50px; padding:12px 26px; font-size:15px;">+ 새 회차 만들기</button>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; margin-bottom:10px;">
+          <h3 style="margin:0;">전체 회차 기록 (아카이브)</h3>
+          <span class="tag" id="s6-archive-count">총 1개 회차</span>
+        </div>
+        <div id="s6-archive-list"></div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" data-go="step5">‹ 5단계 내 첨삭함</button>
+        <button type="button" class="btn" data-go="home">홈으로 돌아가기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple Room Entry Modal (No login/signup required) -->
+  <div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+    <div class="modal-card">
+      <h2 id="entry-modal-title">간편 입장 · 방 코드 설정</h2>
+      <p>회원가입이나 비밀번호 없이 <strong>스터디 방 코드</strong>와 <strong>내 닉네임</strong>만 입력하면 바로 참여할 수 있습니다.</p>
+      <form id="form-entry">
+        <div class="field">
+          <label for="in-room-code">스터디 방 코드</label>
+          <input id="in-room-code" type="text" placeholder="예: STUDY2027" maxlength="24" required />
+          <small class="hint">4명이 똑같은 방 코드를 입력하면 일정·투표·첨삭함이 실시간으로 연결됩니다.</small>
+        </div>
+        <div class="field">
+          <label for="in-nickname">내 닉네임</label>
+          <input id="in-nickname" type="text" placeholder="예: 나 / 민수 / 지영" maxlength="16" required />
+          <small class="hint">이 닉네임으로 상대방이 내 첨삭함에 피드백을 보냅니다.</small>
+        </div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="submit" class="btn primary" style="flex:1;">입장 / 변경 저장</button>
+          <button type="button" class="btn" id="btn-close-entry">닫기</button>
+        </div>
+      </form>
+      <div id="entry-mode-note" class="callout warn" style="margin-top:14px; margin-bottom:0; font-size:12.5px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       🔧 FIREBASE CONFIG (실제 4인 실시간 연동 시 본인 프로젝트 값으로 교체)
+       ※ 자리표시자("YOUR_...") 상태에서는 자동으로 즉시 체험 가능한 4인 데모 모드로 실행됩니다.
+       ===================================================================== */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAXyQ1_fA7kLyY4bmJx-iN5mh5FNB_Gb9s",
+      authDomain: "essay-study-2027.firebaseapp.com",
+     projectId: "essay-study-2027",
+      storageBucket: "essay-study-2027.firebasestorage.app",
+     messagingSenderId: "291663432691",
+     appId: "1:291663432691:web:4fb238233f6f85de626086"
+    };
+
+    const IS_LIVE_CONFIG = Boolean(
+      FIREBASE_CONFIG &&
+      FIREBASE_CONFIG.apiKey &&
+      !FIREBASE_CONFIG.apiKey.includes("YOUR_") &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.projectId.includes("YOUR_")
+    );
+
+    const LS_IDENTITY = 'essay_v3_identity';
+    const LS_LOCAL = 'essay_v3_local_study';
+    const LS_DEMO = 'essay_v3_local_db_v2';
+
+    /* =====================================================================
+       📚 100% CARRIED-OVER CURRICULUM DATA (7 MODULES)
+       ===================================================================== */
+    const MODULES = [
+      { id: 'm1', num: '모듈 1', label: '1. 본질·기본기' },
+      { id: 'm2', num: '모듈 2', label: '2. 빼기·클리닉' },
+      { id: 'm3', num: '모듈 3', label: '3. 더하기·OREO' },
+      { id: 'm4', num: '모듈 4', label: '4. 비틀기·유형' },
+      { id: 'm5', num: '모듈 5', label: '5. 공통 프레임' },
+      { id: 'm6', num: '모듈 6', label: '6. 시간·분할' },
+      { id: 'm7', num: '모듈 7', label: '7. 점검·기준표' }
+    ];
+
+    const TYPE_DATA = {
+      solve: {
+        title: '문제해결형 (가장 출제 빈도 높음)',
+        items: [
+          '① 서론(문제점) → 본론1(원인 1·2·3) → 본론2(해결방안 1·2·3) → 결론(나아갈 방향)',
+          '② 서론(현상) → 본론1(문제의 심각성) → 본론2(해결방안 1·2·3) → 결론(나아갈 방향)',
+          '③ 서론(현상) → 본론1(원인 1·2) → 본론2(문제점 1·2) → 본론3(해결방안 1·2) → 결론(나아갈 방향)',
+          '④ 서론(현상) → 본론1(문제점 1·2) → 본론2(원인 1·2) → 본론3(해결방안 1·2) → 결론(나아갈 방향)'
+        ]
+      },
+      ncs: {
+        title: 'NCS · 기관 역할형',
+        items: [
+          '① 서론(쟁점) → 본론1(필요성) → 본론2(한계점) → 본론3(해당 기관·정책의 역할 1·2) → 결론(나아갈 방향)',
+          '② 서론(정의/배경) → 본론1(산업 변화의 긍정/부정) → 본론2(해당 기관·정책의 역할 1·2·3) → 결론(나아갈 방향)'
+        ]
+      },
+      debate: {
+        title: '찬반논쟁형 (양비론 절대 금지)',
+        items: [
+          '① 서론(쟁점) → 본론1(찬성) → 본론2(반대) → 본론3(본인 견해 + 이유·근거) → 결론(내 입장 명확화)',
+          '② 서론(쟁점) → 본론1(근거 1) → 본론2(근거 2) → 본론3(근거 3) → 결론(내 입장)',
+          '③ 서론(쟁점) → 본론1(상대 입장 + 반박 근거) → 본론2(근거 2) → 본론3(근거 3) → 결론(내 입장)'
+        ]
+      },
+      cause: {
+        title: '원인분석형',
+        items: [
+          '① 서론(현상) → 본론1(문제의 심각성) → 본론2(원인 1·2·3) → 결론(나아갈 방향)',
+          '② 서론(현상) → 본론1(원인 1) → 본론2(원인 2) → 본론3(원인 3) → 결론(나아갈 방향)',
+          '③ 서론(현상) → 본론1(사회 구조) → 본론2(제도적 문제) → 본론3(환경의 문제) → 결론(나아갈 방향)'
+        ]
+      },
+      compare: {
+        title: '비교분석형',
+        items: [
+          '① 서론(현황) → 본론1(공통점 1·2) → 본론2(차이점 1·2) → 본론3(대응방안) → 결론(마무리)',
+          '② 서론(국내 현황) → 본론1(비교국과 공통점) → 본론2(차이점) → 본론3(시사점) → 결론(나아갈 방향)'
+        ]
+      },
+      passage: {
+        title: '제시문 추론형',
+        items: [
+          '제시문 (가)~(다) 연계 신호 → 핵심 개념 요약(원문 복사 금지, 자기 문장으로 재진술) → 제시문 간 관계·모순 분석 → 종합 결론 및 정책·기관 제언'
+        ]
+      }
+    };
+
+    const ISSUE_PATTERNS = [
+      { t: '1. 청년층·노년층 부채', b: '구조: 청년 원인 → 노년 원인 → 파급효과+청년 대안 → 노년 대안. 단일 요인이 아닌 구조적·심리적 요인(FOMO·계층이동 불안)으로 확장하고, 대안은 단순 차단 대신 유인·경로 재설계(‘사다리 복원’)로 제시합니다.' },
+      { t: '2. 계층 이동 사다리', b: '구조: 현황(수치 2~3개) → 교육·노동시장 원인 → 자산 대물림 악순환 → 대안1(교육·노동) → 대안2(자산·세제·재도전) → 의의 결론. 과거 vs 현재 대비, 수치 뒤 해석 문장(“이는 ~을 의미한다”), 결론 재정의 패턴을 활용합니다.' },
+      { t: '3. 단일종목 레버리지 ETF', b: '구조: 시장 과열 지표 → 소비자(행동편향·군집행동)·금융기관(수수료 이해상충) → 정부 대책 평가 → 예방적 감독 + 보완(풍선효과·획일규제 한계). 정책 평가 시 정책 효과와 시장 장세 효과를 분리해 인과성을 점검합니다.' },
+      { t: '4. 영업이익 N% 성과급 확산', b: '구조: 요구 본질 재정의 → 근로자 관점(생산성·투명성 vs 외부요인·비교갈등) → 기업 관점(변동비 유연성 vs R&D·주주환원 위축) → 사회적 영향(산업별 격차·이중구조) → 균형 결론. 일률적 제도화의 부작용으로 귀결합니다.' },
+      { t: '5. 금융 다크패턴 규제', b: '구조: 사례 → 금융회사 → 금융소비자(자기결정권) → 금융시장(정보비대칭 해소 vs 혁신 위축) → 감독당국 역할(상시 모니터링·우회형 차단·해외 포괄규제 참고) → ‘특정 화면 금지’가 아닌 ‘실질적 보호’ 결론.' },
+      { t: '6. AI 보안 충격과 금융 복원력', b: '구조: 사건·충격 → 공격 자동화·속도 격차 → 리스크 전이(운영→유동성→가격 왜곡→집중 시스템 위험) → 다층 보안(탐지·정보공유·스트레스테스트) → 결론: “방어 수단이자 새로운 위험 요인”, 사이버 복원력 강조.' },
+      { t: '7. 미래대응기금 운용 쟁점', b: '구조: 신설 배경 → 4가지 사용처별 성장 경로 병렬 비교(경상지출/채무상환/성장투자/적립) → 문제점(목적 혼재·중복투자·독립성/통제 미흡) → 해외 국부펀드 벤치마크 + 적립·인출 준칙 → 결론: “규모보다 배분과 운용”.' },
+      { t: '8. 기금형 퇴직연금 개편', b: '구조: 고령화·소득절벽·수익률 격차 → 제고 필요성(개인·국가·자본시장 3축) → 기금형 효과 → 문제점1(수탁자 대리인 문제)+대안 → 문제점2(단기 수익률·쏠림)+대안 → 결론 및 플랫폼 인프라 역할.' },
+      { t: '9. 안면인식 간편결제(페이스 페이)', b: '구조: 확산 지표 → 지급결제 생태계 변화 → 4대 위험(생체정보 비가역성·딥페이크·오인식·중앙서버 해킹) → 다층 보안(라이브니스 탐지·원본 저장 최소화·피해구제 책임·대체수단 보장) → 결론.' },
+      { t: '10. 토큰화 주식·온체인 결제', b: '구조: 개념 정의 → 효율화(원자적 결제·스마트컨트랙트) → 새 리스크(장중 유동성·자동청산 프로사이클리컬 위험·파편화) → 단계적 도입·상호운용성·법적 정합성·비상통제장치 → 결론.' }
+    ];
+
+    const CORE_TOPICS = [
+      ['가계부채·신용관리', '거시건전성 vs 실수요자 접근성, 풍선효과', '가계신용 잔액, 2금융권 연체율, DSR 적용 현황'],
+      ['포용·생산적 금융', '취약차주 재기 지원 vs 도덕적 해이, 실물자금 공급', '정책금융 공급 실적·목표, 중금리·서민금융 부실률'],
+      ['연금·노후자산 운용', '수익률 제고 vs 안정성, 수수료·기금형 개편', '퇴직연금 적립금, 원리금보장·실적배당 수익률'],
+      ['내부통제·소비자보호', '사후 제재 vs 사전 예방, 임원 책임 명확화', '금융사고 건수·금액, 불완전판매·다크패턴 점검'],
+      ['자본시장 건전성·공정거래', '기업가치 제고, 정보 투명성, 시장 신뢰 회복', '불공정거래 적발·제재, 배당·자사주 소각 지표'],
+      ['금융 AI·망분리·정보보안', '혁신 속도 vs 개인정보·시스템 리스크 통제', '망분리 완화 범위, AI 활용 승인, 침해사고 통계'],
+      ['인구구조·청년고용·재정', '성장잠재력 저하, 세대 간 형평성, 재정 여력', '청년 고용지표, 합계출산율, 관리재정수지'],
+      ['플랫폼·디지털 결제', '편의성·경쟁 촉진 vs 수수료·보안·데이터 독점', '간편결제 이용액, 중소 가맹점 수수료 지표']
+    ];
+
+    const CLASSIC_EXAMS = [
+      ['탄소배출권 거래제', '① 개념·국내 현황 → ② 긍정·부정 효과(고용·물가·유가) → ③ 대응방안(장내거래·선물·탄소세·CCUS)'],
+      ['국민연금 개혁', '① 원인·재정 지표 → ② 3대 원칙·재정안정론 vs 노후소득강화론 → ③ 모수 vs 구조개혁 → ④ 대응방안(부분적립·사적연금 연계)'],
+      ['저출산·다변화 가구와 금융', '① 기준 지표 → ② 다변화 가구 유형 → ③ 솔로 이코노미 기회 → ④ 보육지원·특화상품·헬스케어·해외사례'],
+      ['불법사금융', '① 원인(최고금리 인하→저신용자 배제→불법 사채 유입) → ② 감독·환수 / 법률 지원 / 대안 서민금융 상품'],
+      ['ESG 경영과 감독 역할', '① 정의 → ② 필요성(투자자·신용평가·공시 의무화) → ③ 새 사업기회 → ④ E·S·G 실행책 + 공시·가이드라인'],
+      ['불완전판매의 이유', '① 정의 → ② 2대 원인(평판 관리 치중 민원처리 / 비선형 수수료·시책 경쟁) → ③ 원칙적 민원 매뉴얼·인센티브 정비']
+    ];
+
+    const PRACTICE_TOPICS = [
+      '국내 증시의 외국인 투자 유출·변동성 취약 구조적 원인 및 체질 개선 방안',
+      'ESG 공시 의무화에 따른 자본시장 변화와 정책금융기관의 역할·지원책',
+      '스테이블코인의 국내 경제 영향과 이용자 보호 제도',
+      '중소형 성장시장 불공정거래(시세조종) 원인 3가지 및 해결 방안',
+      '생산적 금융 확대가 은행 건전성에 미치는 영향과 위험관리 균형 방안',
+      '대규모 정책펀드 운용·생산적 금융 확대의 장단점 및 부작용 방지 방안',
+      '금융업 불완전판매 원인 및 당국·금융기관·소비자 관점 사전 예방 방안',
+      '부동산 PF 구조적 위험 3가지 이상 및 정책 대응 방안',
+      '인구구조 변화(고령화)가 금융 산업에 미치는 영향과 대응 방안',
+      '수도권-지방 금융 양극화 문제점 및 지방 기업 정책금융 지원 확대 방안',
+      '가계부채 현황·거시경제 영향 및 정부·금융기관의 감축 방안',
+      '정부 부채 비율 급증 원인·문제점 및 구체적 감축 방안',
+      '현 시대 정책금융의 역할 정의 및 환경 변화에 부합하는 방향',
+      'AI 투자 확산 → 자산가격 증가 메커니즘, 합리적 기대 여부 및 감독 대응 방안',
+      '생성형 AI 특성이 금융시스템 위험에 미치는 영향 및 금융업 활용 방향'
+    ];
+
+    const PRE_CHECKS = [
+      '문제를 최소 3번 읽었다 (문자 그대로 → 출제자 의도 → 요구사항 메모)',
+      '‘3·3 소거법’으로 처음 3분간 떠오른 뻔한 아이디어 3개를 걸렀다',
+      '각 문단의 소주제문·근거·통계까지 개요 메모로 확정하고 집필을 시작했다',
+      '줄노트·백지 답안지 여백에 서론·본론·결론 분량과 목표 시간을 연필로 미리 분할했다',
+      '사용할 핵심 수치 1~2개의 출처·시점과 % / %p 구분을 확인했다',
+      '감정적 표현이나 양비론 없이 명확한 한 방향의 논지를 잡았다'
+    ];
+
+    const POST_CHECKS = [
+      '글의 주제가 명확하고 쉽게 드러나는가',
+      '출제자의 의도를 정확히 파악했는가',
+      '논제에서 요구한 내용을 빠짐없이 서술했는가',
+      '주제를 다루기에 충분한 배경지식을 갖추었는가',
+      '불필요하거나 과도한 정보(딴소리)는 없는가',
+      '주제를 뒷받침하는 논거가 충분한가',
+      '추가로 필요한 논거가 있다면 어디인지 확인했는가',
+      '논점에서 벗어난 내용은 없는가',
+      '단락 간 연결이 논리적이고 자연스러운가',
+      '각 단락의 소주제문이 명확한가',
+      '소주제문과 뒷받침 문장으로 단락이 구성됐는가',
+      '단락 내 문장들이 긴밀하게 연결되어 있는가',
+      '문장들이 전체 주제를 적절히 뒷받침하는가',
+      '주어와 서술어의 호응에 오류는 없는가',
+      '문장이 지나치게 길거나 장황하지 않은가',
+      '불명확한 지시어(‘것’ 남발 등)나 모호한 표현은 없는가'
+    ];
+
+    const VIEWPOINT_ITEMS = [
+      { key: '경제·경영 논리', desc: '인과관계·메커니즘(수요·공급, 정보비대칭, 리스크관리, 지배구조 등)이 자연스러운가' },
+      { key: '균형·트레이드오프', desc: '반대 논리·한계·부작용(효율 vs 형평, 안정 vs 혁신 등)도 함께 짚었는가' },
+      { key: '정책·기관 역할 연결', desc: '결론·제언이 현실적인 정책 수단·기관의 역할 범위와 맞닿아 있는가' },
+      { key: '근거 수치·팩트', desc: '주장을 뒷받침하는 구체적 자료·수치(출처·시점 포함)가 자연스럽게 들어가 있는가' }
+    ];
+
+    const TAG_ORDER = VIEWPOINT_ITEMS.map(v => v.key);
+    const PITFALL_TAGS = ['논리 비약', '반론 부족', '근거 부족', '역할 연결 약함', '장황/중복', '주술/표현 어색'];
+
+    const MODULE_QUIZZES = {
+      m1: [
+        {
+          q: 'OX · 논술 채점에서는 ‘깊은 생각’보다 단박에 읽히는 ‘정리된 생각’과 명확성이 더 유리하다.',
+          opts: ['O (맞다)', 'X (아니다)'],
+          ans: 0,
+          exp: '명확성이 최우선 미덕입니다. 채점자가 짐작하지 않아도 핵심 메시지가 한 번에 파악되게 쓰세요.'
+        },
+        {
+          q: '다음 중 ‘최악의 3대 답안’에 해당하는 것은?',
+          opts: ['핵심 요구사항을 고르게 나눠 쓴 글', '양쪽 입장을 모두 긍정하는 양비론형 글', '문단 나눔과 소제목을 활용한 글'],
+          ans: 1,
+          exp: '양비론은 반론의 여지가 사라져 설득력을 잃습니다. 명확한 방향을 잡고 근거로 관철하세요.'
+        },
+        {
+          q: '주제 좁히기 훈련으로 가장 적절한 문장은?',
+          opts: ['정부가 적극적으로 나서야 한다.', '육아 휴직 제도를 개선해야 한다.', '현행 1년인 육아 휴직 기간을 3년으로 늘려야 한다.'],
+          ans: 2,
+          exp: '범위를 구체적으로 좁힐수록 논거와 정책 수단이 선명해집니다.'
+        }
+      ],
+      m2: [
+        {
+          q: '초안의 ‘~해야 한다, ~가 필요하다’ 문장을 점검할 때 꼭 확인해야 할 것은?',
+          opts: ['문장 길이가 3줄 이상인지', '앞뒤에 이를 뒷받침하는 근거 문장이 있는지', '감정적 어휘가 충분히 들어갔는지'],
+          ans: 1,
+          exp: '근거 없는 단정은 대표적인 감점 요인입니다. 근거를 보강하거나 주장 문장을 지우세요.'
+        },
+        {
+          q: 'Before → After: 서론 문장으로 더 나은 쪽은?',
+          opts: [
+            '디지털 사고가 늘고 있어 FDS 고도화와 다크패턴 규제, 공동점포 확대가 시급하다.',
+            '비대면 거래 확산으로 정보 비대칭이 커지고 있다. 본 글은 원인과 보호 방안을 살펴본다.'
+          ],
+          ans: 1,
+          exp: '서론에서 본론의 해법을 미리 다 소진하지 말고, 쟁점과 글의 방향만 간결히 예고하세요.'
+        },
+        {
+          q: '다음 중 서론에서 피해야 할 금지 표현은?',
+          opts: ['~에 대하여 알아보자 / 내 생각에는', '현재 벌어지는 현상 1줄 제시', '핵심 개념의 간결한 정의'],
+          ans: 0,
+          exp: '직설적 예고(~알아보자)와 주관적 표현(내 생각에는, ~인 것 같다)은 빼는 것이 기본입니다.'
+        }
+      ],
+      m3: [
+        {
+          q: '서론 : 본론 : 결론의 표준 황금비율은?',
+          opts: ['1 : 1 : 1', '1.3 : 2 : 0.7', '0.5 : 3 : 0.5'],
+          ans: 1,
+          exp: '1.3 : 2 : 0.7 비율을 연필로 미리 나눠 두면 서론만 거창한 용두사미를 막을 수 있습니다.'
+        },
+        {
+          q: '단락 구성 OREO의 올바른 순서는?',
+          opts: ['주장(O) → 이유(R) → 근거(E) → 소결/제안(O)', '근거(E) → 이유(R) → 주장(O) → 소결(O)', '배경(O) → 비유(R) → 명언(E) → 요약(O)'],
+          ans: 0,
+          exp: '소주제문(O) → 왜?(R) → 사례·수치(E) → 소결/제안(O) 순으로 쓰면 두괄식 가독성이 살아납니다.'
+        },
+        {
+          q: 'OX · 숫자(통계) 5원칙상 %와 %p는 맥락상 비슷하면 섞어 써도 괜찮다.',
+          opts: ['O (괜찮다)', 'X (엄격히 구별해야 한다)'],
+          ans: 1,
+          exp: '%와 %p는 의미가 전혀 다릅니다. 출처·시점 명시와 함께 % / %p를 엄격히 구별하세요.'
+        }
+      ],
+      m4: [
+        {
+          q: '‘3·3 소거법’의 정확한 뜻은?',
+          opts: [
+            '서론 3줄, 결론 3줄만 작성하는 규칙',
+            '처음 3분간 떠오른 뻔한 아이디어 3개를 지우고 다음 글감을 고르는 전략',
+            '본론 문단을 항상 3개씩만 쓰는 규칙'
+          ],
+          ans: 1,
+          exp: '누구나 먼저 떠올리는 뻔한 아이디어를 걸러내야 차별화된 관점을 확보할 수 있습니다.'
+        },
+        {
+          q: '찬반논쟁형에서 반드시 지켜야 할 원칙은?',
+          opts: ['양비론으로 마무리하기', '내 입장을 명확히 세우고 근거와 반박으로 설득하기', '반대 입장은 아예 언급하지 않기'],
+          ans: 1,
+          exp: '찬반형은 양비론을 절대 피하고, 상대 논리를 짚은 뒤 내 견해와 근거로 끝맺어야 합니다.'
+        },
+        {
+          q: '남들과 다른 차별화 패턴 중 ‘핵심 비유 관통형’은 어디에 비유를 회수할까요?',
+          opts: ['본론 1에만 쓰고 끝낸다', '서론에서 잡은 키워드를 본론에 관통시키고 결론에서 수미상관으로 회수한다', '결론에 완전히 새로운 비유를 추가한다'],
+          ans: 1,
+          exp: '키워드는 반복하되 문장은 변주해 서론→본론→결론을 관통시키면 구조미가 크게 올라갑니다.'
+        }
+      ],
+      m5: [
+        {
+          q: '경제·경영 공통 4축 프레임 중 ‘안정 vs 혁신, 효율 vs 형평, 풍선효과’는 어느 축인가요?',
+          opts: ['경제학 메커니즘', '반대 논리 · 트레이드오프', '근거 수치 · 팩트'],
+          ans: 1,
+          exp: '상충관계와 획일 규제의 부작용을 정면으로 다룰 때 답안의 균형과 깊이가 생깁니다.'
+        },
+        {
+          q: '정책·기관 역할로 마무리할 때 가장 좋은 방향은?',
+          opts: ['“정부가 더욱 노력해야 한다”로 끝내기', '해당 정책 수단과 기관의 고유 기능·역할 범위로 구체화하기', '해외 사례 이름만 나열하기'],
+          ans: 1,
+          exp: '막연한 당위보다 누가, 어떤 수단으로, 어느 범위까지 실행할지 적어야 설득력이 높습니다.'
+        },
+        {
+          q: '이슈 패턴 학습에서 진짜 챙겨야 할 것은?',
+          opts: ['특정 기사의 문장을 그대로 암기하기', '‘어떤 논리 틀로 쪼개고 마무리하는지’ 구조 템플릿 익히기', '가장 긴 수치 하나만 외우기'],
+          ans: 1,
+          exp: '문제를 쪼개는 틀(원인→트레이드오프→다층 대안→재정의)을 익히면 어떤 새 논제에도 적용됩니다.'
+        }
+      ],
+      m6: [
+        {
+          q: '현장 60분 손글씨 실전 기준의 시간 배분은?',
+          opts: ['0분 개요 · 60분 바로 집필', '10분 개요 · 45분 집필 · 5분 퇴고', '30분 개요 · 25분 집필 · 5분 퇴고'],
+          ans: 1,
+          exp: '첫 10분 동안 문단 소주제문·수치·분량을 개요로 잡아두면 중간 대규모 수정을 막을 수 있습니다.'
+        },
+        {
+          q: '줄글 답안지(A4·B4 등 시험지 규격 기준, 1줄 약 40자 가정)에서 1,600자 답안은 대략 몇 줄일까요?',
+          opts: ['약 20줄 (반 쪽)', '약 40줄 (1~1.5쪽)', '약 80줄 (2~3쪽)'],
+          ans: 1,
+          exp: '줄글 답안지는 보통 1줄에 35~40자 정도 들어가므로 1,600자는 약 40줄 내외(여백·문단 나눔 포함 1~1.5쪽)로 잡으면 적당합니다.'
+        },
+        {
+          q: 'OX · 결론에서는 본론에서 다루지 않은 새 문제를 깜짝 추가해 시야가 넓어 보이게 한다.',
+          opts: ['O (맞다)', 'X (절대 금지)'],
+          ans: 1,
+          exp: '본론에 없는 새 문제는 결론에 절대 넣지 않습니다. 결론은 변주·방향·제안으로 마무리하세요.'
+        }
+      ],
+      m7: [
+        {
+          q: 'OX · 우리 스터디 상호 첨삭은 숫자 점수 대신 4대 질적 관점으로 강점·보완 방향을 나눈다.',
+          opts: ['O (맞다)', 'X (점수로 등수를 매긴다)'],
+          ans: 0,
+          exp: '점수 없이 경제·경영 논리, 균형·트레이드오프, 정책·기관 역할 연결, 근거 수치·팩트 4축으로 피드백합니다.'
+        },
+        {
+          q: 'Before → After: 동료에게 더 도움이 되는 첨삭 코멘트는?',
+          opts: [
+            '“본론 2가 좀 어색한 것 같아요. 전체적으로 잘 썼어요.”',
+            '“본론 2는 이유까지는 좋으나 근거가 비어 있어 공식 통계 한 줄을 보태면 단단해질 것 같아요.”'
+          ],
+          ans: 1,
+          exp: '고칠 위치, 이유, 대체 방향을 한 줄로 짚어줘야 다음 회차에 바로 써먹을 수 있습니다.'
+        },
+        {
+          q: '4대 질적 첨삭 관점에 포함되지 않는 것은?',
+          opts: ['경제·경영 논리', '균형·트레이드오프', '글씨체 점수'],
+          ans: 2,
+          exp: '4대 관점은 논리, 균형·트레이드오프, 정책·기관 역할 연결, 근거 수치·팩트입니다.'
+        }
+      ]
+    };
+
+    const TIMER_MODES = {
+      '60': {
+        total: 3600,
+        sub: '10분 개요 · 45분 집필 · 5분 퇴고 (전자기기·검색 금지)',
+        stages: [
+          { name: '개요 설계', start: 0, end: 600, color: '#38bdf8', desc: '0~10분' },
+          { name: '본 집필', start: 600, end: 3300, color: '#14b8a6', desc: '10~55분' },
+          { name: '퇴고·점검', start: 3300, end: 3600, color: '#f59e0b', desc: '55~60분' }
+        ]
+      },
+      '20': {
+        total: 1200,
+        sub: '워밍업 1문단(400자) 모드 · OREO 구조 집중 훈련',
+        stages: [
+          { name: '독해·메모', start: 0, end: 180, color: '#38bdf8', desc: '0~3분' },
+          { name: 'O·R·E 작성', start: 180, end: 1020, color: '#14b8a6', desc: '3~17분' },
+          { name: '퇴고', start: 1020, end: 1200, color: '#f59e0b', desc: '17~20분' }
+        ]
+      },
+      '10': {
+        total: 600,
+        sub: '10분 개요 설계 모드 · 3·3 소거법 + 문단 분량 확정',
+        stages: [
+          { name: '3회 독해', start: 0, end: 120, color: '#38bdf8', desc: '0~2분' },
+          { name: '소거·배치', start: 120, end: 480, color: '#818cf8', desc: '2~8분' },
+          { name: '서론·수치', start: 480, end: 600, color: '#f59e0b', desc: '8~10분' }
+        ]
+      }
+    };
+
+    const DEFAULT_TOPICS_DATA = {
+      updated_at: '2027-01-03',
+      current_week: 1,
+      weeks: [{
+        week: '1회차',
+        date: '일정·장소 합의 후 확정',
+        place_time: '2단계에서 투표로 확정',
+        status: '일정·주제 조율 중',
+        topic: '가계부채 건전성 관리와 실수요자 금융 접근성 간 균형 방안',
+        background: '공유 주제 파일(essay_topics.json)이 연결되면 확정된 논제와 공개 참고자료가 자동 반영됩니다. 미리 답안을 작성하지 말고, 참고자료·핵심 수치·찬반 논거만 가볍게 읽고 오세요.',
+        readings: [],
+        key_stats: [
+          { label: '준비 포인트 1', value: '핵심 지표 1~2개와 출처·시점을 꼭 메모하세요', source: '사전 안내' },
+          { label: '준비 포인트 2', value: '%와 %p 차이를 구분해 서술하세요', source: '기본 원칙' }
+        ],
+        keywords: ['거시건전성', '정보비대칭', '풍선효과', '정책·기관 역할'],
+        pros: ['연체율·시스템 리스크 억제를 통한 금융안정 확보', '상환능력 중심의 신용배분 효율화'],
+        cons: ['저신용·실수요자의 금융 접근성 축소 우려', '2금융권·비은행으로의 풍선효과 발생 가능'],
+        rebuttal: '획일적 차단보다 차주별 맞춤 상환 유인과 단계적 완충 장치를 병행할 때 건전성과 포용성을 함께 지킬 수 있습니다.',
+        structure_tips: '10분 개요(3회 독해·3·3 소거법) → 서론(현상·쟁점) → 본론1(원인) → 본론2(트레이드오프) → 본론3(현실적 대안) → 결론(재정의).',
+        discussion_questions: [
+          '이 쟁점에서 가장 핵심이 되는 경제·경영 메커니즘은 무엇인가요?',
+          '현실적으로 부딪히는 반대 논리나 부작용은 어디에서 발생하나요?',
+          '관련 정책이나 기관이 맡아야 할 가장 현실적인 역할 범위는 어디까지인가요?'
+        ]
+      }]
+    };
+
+    /* =====================================================================
+       🧰 UTILITIES
+       ===================================================================== */
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function formatDateKor(dateStr) {
+      if (!dateStr) return '날짜 미정';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return dateStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${parts[1]}/${parts[2]}(${days[d.getDay()]})`;
+    }
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function memberKey(name) {
+      return encodeURIComponent(String(name || '').trim()).replace(/%/g, '_');
+    }
+    function csvCell(v) {
+      const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사했습니다.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('클립보드에 복사했습니다.'); }
+      catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* =====================================================================
+       💾 STATE & DEMO DATA (4-PERSON STUDY GROUP: 나 + 멤버A, 멤버B, 멤버C)
+       ===================================================================== */
+    const identity = safeGet(LS_IDENTITY, { roomCode: 'STUDY4', nickname: '나' });
+    if (!identity.roomCode) identity.roomCode = 'STUDY4';
+    if (!identity.nickname) identity.nickname = '나';
+
+    const localData = Object.assign({
+      completedModules: {},
+      preChecks: {},
+      postChecks: {},
+      focusTags: {},
+      prepMemos: {},
+      reviewMemos: {},
+      aiDrafts: {},
+      aiCritiques: {},
+      moduleQuizAnswers: {},
+      topicQuizAnswers: {},
+      oneLineImprove: ''
+    }, safeGet(LS_LOCAL, {}));
+
+    function saveLocal() { safeSet(LS_LOCAL, localData); }
+    function saveIdentity() { safeSet(LS_IDENTITY, identity); }
+
+    function createCleanEmptyDb() {
+      const r1 = 'round_1';
+      return {
+        activeRoundId: r1,
+        members: [identity.nickname],
+        rounds: [
+          {
+            id: r1,
+            roundNumber: 1,
+            title: '1회차',
+            status: 'voting',
+            confirmedOptionId: null,
+            confirmedSchedule: null,
+            topic: null,
+            createdAt: Date.now()
+          }
+        ],
+        scheduleOptions: [],
+        feedbacks: []
+      };
+    }
+
+    function createSampleDemoDb() {
+      const r1 = 'round_1';
+      const me = identity.nickname || '나';
+      const peers = ['멤버A', '멤버B', '멤버C'].filter(x => x !== me);
+      return {
+        activeRoundId: r1,
+        members: [me, ...peers].slice(0, 4),
+        rounds: [
+          {
+            id: r1,
+            roundNumber: 1,
+            title: '1회차',
+            status: 'voting',
+            confirmedOptionId: null,
+            confirmedSchedule: null,
+            topic: null,
+            createdAt: Date.now() - 86400000
+          }
+        ],
+        scheduleOptions: [
+          {
+            id: 'opt_sample_1',
+            roundId: r1,
+            date: '2027-01-12',
+            time: '19:00',
+            place: '예시 스터디룸 A (체험용)',
+            memo: '대면 2시간 · 현장 60분 집필 + 상호 첨삭',
+            createdBy: peers[0] || me,
+            votes: [peers[0], peers[1], peers[2]].filter(Boolean),
+            createdAt: Date.now() - 43200000
+          }
+        ],
+        feedbacks: [
+          {
+            id: 'fb_sample_1',
+            roundId: r1,
+            roundNumber: 1,
+            topicTitle: '가계부채 건전성 관리와 실수요자 금융 접근성 간 균형 방안',
+            fromMember: peers[0] || '멤버A',
+            toMember: me,
+            tags: ['경제·경영 논리', '균형·트레이드오프'],
+            strength: '핵심 쟁점을 서론에서 선명하게 좁혔고, 본론 1의 두괄식 흐름이 깔끔했습니다.',
+            comment: '본론 2의 반대 논리 뒤에 최근 공식 지표 한 줄을 보태면 설득력이 더 높아집니다.',
+            idea: '결론에서 획일 규제 대신 유인 설계로 재정의해 보세요.',
+            createdAt: Date.now() - 3600000
+          }
+        ]
+      };
+    }
+
+    let demoDb = safeGet(LS_DEMO, null);
+    if (!demoDb || !Array.isArray(demoDb.rounds) || !demoDb.rounds.length) {
+      demoDb = createCleanEmptyDb();
+      safeSet(LS_DEMO, demoDb);
+    }
+    function saveDemo() { safeSet(LS_DEMO, demoDb); }
+
+    // Unified runtime room state (populated by either Demo DB or Firestore real-time listeners)
+    let roomState = {
+      mode: IS_LIVE_CONFIG ? 'live' : 'demo',
+      activeRoundId: null,
+      members: [],
+      rounds: [],
+      scheduleOptions: [],
+      feedbacks: []
+    };
+
+    let currentView = 'home';
+    let currentMod = 'm1';
+    let selectedRecipient = '';
+    let selectedFbTags = [];
+    let selectedPitfallTags = [];
+    let topicsState = DEFAULT_TOPICS_DATA;
+    let flashIdx = 0;
+    let flashFlipped = false;
+
+    /* =====================================================================
+       🔥 FIREBASE FIRESTORE ADAPTER (v10 Modular ESM CDN, loaded only if configured)
+       ===================================================================== */
+    let fb = null; // { db, fs, unsubs: [] }
+
+    async function initBackend() {
+      if (!IS_LIVE_CONFIG) {
+        roomState.mode = 'demo';
+        ensureMemberInDemo(identity.nickname);
+        syncRoomStateFromDemo();
+        updateModeUI();
+        renderAll();
+        return;
+      }
+
+      try {
+        const [{ initializeApp }, fs] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js')
+        ]);
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = fs.getFirestore(app);
+        fb = { db, fs, unsubs: [], roundUnsubs: [] };
+        roomState.mode = 'live';
+        updateModeUI();
+        await connectFirestoreRoom();
+      } catch (err) {
+        console.warn('Firestore 연결 실패 — 데모 모드로 전환합니다.', err);
+        roomState.mode = 'demo';
+        ensureMemberInDemo(identity.nickname);
+        syncRoomStateFromDemo();
+        updateModeUI();
+        showToast('실시간 DB 연결에 실패해 데모 모드로 전환했습니다.');
+        renderAll();
+      }
+    }
+
+    function ensureMemberInDemo(name) {
+      if (!name) return;
+      if (!demoDb.members.includes(name)) {
+        demoDb.members.push(name);
+        saveDemo();
+      }
+    }
+
+    function syncRoomStateFromDemo() {
+      roomState.activeRoundId = demoDb.activeRoundId;
+      roomState.members = [...demoDb.members];
+      roomState.rounds = [...demoDb.rounds].sort((a, b) => (b.roundNumber || 0) - (a.roundNumber || 0));
+      roomState.scheduleOptions = demoDb.scheduleOptions.filter(o => o.roundId === roomState.activeRoundId);
+      roomState.feedbacks = [...demoDb.feedbacks].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function cleanupFbListeners(arr) {
+      if (!arr) return;
+      arr.forEach(fn => { try { fn(); } catch (e) {} });
+      arr.length = 0;
+    }
+
+    async function connectFirestoreRoom() {
+      if (!fb) return;
+      const { db, fs } = fb;
+      cleanupFbListeners(fb.unsubs);
+      cleanupFbListeners(fb.roundUnsubs);
+
+      const rc = identity.roomCode;
+      const roomRef = fs.doc(db, 'rooms', rc);
+
+      // Register current member
+      await fs.setDoc(fs.doc(db, 'rooms', rc, 'members', memberKey(identity.nickname)), {
+        nickname: identity.nickname,
+        lastActiveAt: Date.now()
+      }, { merge: true });
+
+      // Ensure room & Round 1 exist
+      const roomSnap = await fs.getDoc(roomRef);
+      if (!roomSnap.exists()) {
+        const r1 = 'round_1';
+        await fs.setDoc(roomRef, { activeRoundId: r1, updatedAt: Date.now() });
+        await fs.setDoc(fs.doc(db, 'rooms', rc, 'rounds', r1), {
+          roundNumber: 1,
+          title: '1회차',
+          status: 'voting',
+          confirmedOptionId: null,
+          confirmedSchedule: null,
+          topic: null,
+          createdAt: Date.now()
+        });
+      }
+
+      // Listen room doc
+      fb.unsubs.push(fs.onSnapshot(roomRef, (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.activeRoundId && data.activeRoundId !== roomState.activeRoundId) {
+          roomState.activeRoundId = data.activeRoundId;
+          subscribeActiveRound(data.activeRoundId);
+        }
+        renderAll();
+      }));
+
+      // Listen members
+      fb.unsubs.push(fs.onSnapshot(fs.collection(db, 'rooms', rc, 'members'), (qs) => {
+        roomState.members = qs.docs.map(d => d.data().nickname).filter(Boolean);
+        renderAll();
+      }));
+
+      // Listen rounds
+      fb.unsubs.push(fs.onSnapshot(fs.collection(db, 'rooms', rc, 'rounds'), (qs) => {
+        roomState.rounds = qs.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.roundNumber || 0) - (a.roundNumber || 0));
+        if (!roomState.activeRoundId && roomState.rounds.length) {
+          roomState.activeRoundId = roomState.rounds[0].id;
+          subscribeActiveRound(roomState.activeRoundId);
+        }
+        renderAll();
+      }));
+
+      // Listen feedbacks across room using collectionGroup? Better: keep simple per-room flat collection OR per-round!
+      // Using rooms/{roomCode}/feedbacks avoids composite index setup AND lets Step 5 listen to ALL rounds easily.
+      const fbRef = fs.collection(db, 'rooms', rc, 'feedbacks');
+      fb.unsubs.push(fs.onSnapshot(fbRef, (qs) => {
+        roomState.feedbacks = qs.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAll();
+      }));
+    }
+
+    function subscribeActiveRound(roundId) {
+      if (!fb || !roundId) return;
+      const { db, fs } = fb;
+      cleanupFbListeners(fb.roundUnsubs);
+      const rc = identity.roomCode;
+      const optsRef = fs.collection(db, 'rooms', rc, 'rounds', roundId, 'schedule_options');
+      fb.roundUnsubs.push(fs.onSnapshot(optsRef, (qs) => {
+        roomState.scheduleOptions = qs.docs.map(d => ({ id: d.id, roundId, ...d.data() }))
+          .sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+        renderAll();
+      }));
+    }
+
+    /* =====================================================================
+       🔄 UNIFIED WRITE ACTIONS (WORKS IDENTICALLY IN DEMO & LIVE FIRESTORE)
+       ===================================================================== */
+    function getActiveRound() {
+      return roomState.rounds.find(r => r.id === roomState.activeRoundId) || roomState.rounds[0] || null;
+    }
+
+    async function addScheduleOption(date, time, place, memo) {
+      const r = getActiveRound();
+      if (!r) return;
+      const opt = {
+        id: uid('opt'),
+        roundId: r.id,
+        date, time, place, memo,
+        createdBy: identity.nickname,
+        votes: [identity.nickname],
+        createdAt: Date.now()
+      };
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'rounds', r.id, 'schedule_options', opt.id), opt);
+      } else {
+        demoDb.scheduleOptions.push(opt);
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast('일정·장소 후보를 추가했습니다.');
+    }
+
+    async function toggleVote(optionId) {
+      const r = getActiveRound();
+      if (!r) return;
+      const opt = roomState.scheduleOptions.find(o => o.id === optionId);
+      if (!opt) return;
+      const cur = Array.isArray(opt.votes) ? [...opt.votes] : [];
+      const idx = cur.indexOf(identity.nickname);
+      if (idx >= 0) cur.splice(idx, 1); else cur.push(identity.nickname);
+
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'rounds', r.id, 'schedule_options', optionId), { votes: cur });
+      } else {
+        const target = demoDb.scheduleOptions.find(o => o.id === optionId);
+        if (target) target.votes = cur;
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast(idx >= 0 ? '투표를 취소했습니다.' : '투표를 반영했습니다.');
+    }
+
+    async function confirmSchedule(optionId) {
+      const r = getActiveRound();
+      if (!r) return;
+      const opt = roomState.scheduleOptions.find(o => o.id === optionId);
+      if (!opt) return;
+      const confirmedSchedule = `${formatDateKor(opt.date)} ${opt.time} · ${opt.place}`;
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'rounds', r.id), {
+          status: 'confirmed',
+          confirmedOptionId: optionId,
+          confirmedSchedule
+        });
+      } else {
+        const tr = demoDb.rounds.find(x => x.id === r.id);
+        if (tr) {
+          tr.status = 'confirmed';
+          tr.confirmedOptionId = optionId;
+          tr.confirmedSchedule = confirmedSchedule;
+        }
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast('이 일정·장소로 확정했습니다!');
+    }
+
+    async function saveRoundTopic(topicObj) {
+      const r = getActiveRound();
+      if (!r) return;
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'rounds', r.id), { topic: topicObj });
+      } else {
+        const tr = demoDb.rounds.find(x => x.id === r.id);
+        if (tr) tr.topic = topicObj;
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast('이번 회차 주제를 저장했습니다.');
+    }
+
+    async function sendPeerFeedback(payload) {
+      const r = getActiveRound();
+      if (!r) return;
+      const activeTopic = getEffectiveTopic(r);
+      const doc = {
+        id: uid('fb'),
+        roundId: r.id,
+        roundNumber: r.roundNumber,
+        topicTitle: activeTopic.topic || `${r.roundNumber}회차 논제`,
+        fromMember: identity.nickname,
+        toMember: payload.toMember,
+        tags: payload.tags,
+        pitfalls: payload.pitfalls || [],
+        criteria: {
+          logic: payload.logic || '',
+          balance: payload.balance || '',
+          role: payload.role || '',
+          data: payload.data || ''
+        },
+        strength: payload.strength || '',
+        comment: payload.comment || '',
+        idea: payload.idea || '',
+        createdAt: Date.now()
+      };
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'feedbacks', doc.id), doc);
+      } else {
+        ensureMemberInDemo(payload.toMember);
+        demoDb.feedbacks.unshift(doc);
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast(`${payload.toMember}님 첨삭함으로 보냈습니다!`);
+    }
+
+    async function createNextRound() {
+      const maxNum = roomState.rounds.reduce((m, r) => Math.max(m, r.roundNumber || 0), 0);
+      const nextNum = maxNum + 1;
+      const newId = `round_${nextNum}`;
+      const newRound = {
+        id: newId,
+        roundNumber: nextNum,
+        title: `${nextNum}회차`,
+        status: 'voting',
+        confirmedOptionId: null,
+        confirmedSchedule: null,
+        topic: null,
+        createdAt: Date.now()
+      };
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'rounds', newId), newRound);
+        await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode), { activeRoundId: newId, updatedAt: Date.now() });
+      } else {
+        demoDb.rounds.push(newRound);
+        demoDb.activeRoundId = newId;
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast(`${nextNum}회차가 열렸습니다! 일정·장소 후보를 추가해 보세요.`);
+      goView('step2');
+    }
+
+    async function switchActiveRound(roundId) {
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.updateDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode), { activeRoundId: roundId, updatedAt: Date.now() });
+      } else {
+        demoDb.activeRoundId = roundId;
+        saveDemo();
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast('선택한 회차로 전환했습니다.');
+    }
+
+    /* =====================================================================
+       🧭 NAVIGATION & TOP BAR
+       ===================================================================== */
+    function goView(viewId) {
+      currentView = viewId;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add('active');
+      document.getElementById('btn-home-back').style.display = (viewId === 'home') ? 'none' : 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function updateModeUI() {
+      const badge = document.getElementById('tb-mode-badge');
+      const strip = document.getElementById('demo-strip');
+      const note = document.getElementById('entry-mode-note');
+      if (roomState.mode === 'live') {
+        badge.className = 'mode-dot live';
+        badge.textContent = '실시간 연결';
+        strip.style.display = 'none';
+        note.className = 'callout teal';
+        note.textContent = '실시간 Firestore DB가 연결되어 있습니다. 같은 방 코드를 입력한 멤버끼리 투표·첨삭이 즉시 동기화됩니다.';
+      } else {
+        badge.className = 'mode-dot demo';
+        badge.textContent = '로컬 모드';
+        strip.style.display = 'flex';
+        note.className = 'callout warn';
+        note.textContent = '현재 이 기기에만 저장되는 로컬 모드입니다. 실제 4인 휴대폰 실시간 연동은 firebase_setup_guide.md를 따라 FIREBASE_CONFIG만 붙여넣으면 됩니다.';
+      }
+    }
+
+    /* =====================================================================
+       🎨 RENDER FUNCTIONS
+       ===================================================================== */
+    function getEffectiveTopic(round) {
+      const rTopic = round && round.topic;
+      const weeks = Array.isArray(topicsState && topicsState.weeks) ? topicsState.weeks : [];
+      const fallback = weeks[0] || DEFAULT_TOPICS_DATA.weeks[0];
+      if (rTopic && rTopic.topic) {
+        return Object.assign({}, fallback, rTopic, {
+          date: (round && round.confirmedSchedule) ? round.confirmedSchedule.split(' · ')[0] : fallback.date,
+          place_time: (round && round.confirmedSchedule) ? round.confirmedSchedule : fallback.place_time
+        });
+      }
+      if (round) {
+        const matched = weeks.find(w =>
+          w.week === `${round.roundNumber}회차` ||
+          w.week === `${round.roundNumber}주차` ||
+          String(w.week) === String(round.roundNumber)
+        );
+        if (matched) {
+          return Object.assign({}, matched, {
+            place_time: round.confirmedSchedule || matched.place_time
+          });
+        }
+      }
+      return fallback;
+    }
+
+    function renderAll() {
+      const r = getActiveRound();
+      const roundLabel = r ? `${r.roundNumber}회차` : '1회차';
+      const members = roomState.members.length ? roomState.members : [identity.nickname];
+      const peers = members.filter(m => m !== identity.nickname);
+      const totalMembers = members.length;
+
+      // Top bar
+      document.getElementById('tb-round-label').textContent = roundLabel;
+      document.getElementById('tb-room-code').textContent = identity.roomCode;
+      document.getElementById('tb-nickname').textContent = identity.nickname;
+
+      // Demo quick switcher (only show member pills when >1 member exists)
+      if (roomState.mode === 'demo') {
+        const swGroup = document.getElementById('demo-switch-group');
+        if (members.length > 1) {
+          swGroup.innerHTML = members.slice(0, 5).map(m =>
+            `<button type="button" class="mini-pill ${m === identity.nickname ? 'active' : ''}" data-switch-user="${escapeHtml(m)}">${escapeHtml(m)}</button>`
+          ).join('');
+          document.getElementById('demo-strip-text').innerHTML = '<strong>체험 데이터 적용 중:</strong> 버튼으로 멤버 시점을 전환해 볼 수 있어요.';
+        } else {
+          swGroup.innerHTML = '';
+          document.getElementById('demo-strip-text').innerHTML = '<strong>로컬 모드:</strong> 우리끼리 바로 쓰거나, 필요할 때만 체험용 예시를 채워 보세요.';
+        }
+      }
+
+      // Compute live stats for 3-second "지금 할 일" hero banner
+      const doneModCount = MODULES.filter(m => localData.completedModules[m.id]).length;
+      const hasScheduleOpts = roomState.scheduleOptions.length > 0;
+      const isConfirmed = Boolean(r && r.status === 'confirmed' && r.confirmedSchedule);
+      const hasPrepMemo = Boolean((localData.prepMemos[r?.id || 'r1'] || '').trim());
+      const mySentThisRound = roomState.feedbacks.filter(f => f.roundId === (r?.id) && f.fromMember === identity.nickname);
+      const sentPeerCount = new Set(mySentThisRound.map(f => f.toMember)).size;
+      const myInboxAll = roomState.feedbacks.filter(f => f.toMember === identity.nickname);
+
+      const firstIncompleteMod = MODULES.find(m => !localData.completedModules[m.id]);
+      let nextStepGo = 'step1';
+      let nextStepText = '1단계: 기초 사전공부 훑어보기';
+      let nextCtaText = '1단계 열기 →';
+      if (doneModCount > 0 && doneModCount < MODULES.length && firstIncompleteMod) {
+        nextStepGo = 'step1';
+        nextStepText = `1단계: 기초 사전공부 이어서 보기 (${doneModCount}/7 완료)`;
+        nextCtaText = `${firstIncompleteMod.num} 이어서 보기 →`;
+      } else if (doneModCount === MODULES.length && !hasScheduleOpts && !isConfirmed) {
+        nextStepGo = 'step2'; nextStepText = '2단계: 일정·장소 후보 올리기'; nextCtaText = '첫 후보 올리기 →';
+      } else if (hasScheduleOpts && !isConfirmed) {
+        nextStepGo = 'step2'; nextStepText = '2단계: 일정·장소 투표·확정하기'; nextCtaText = '투표하러 가기 →';
+      } else if (isConfirmed && !hasPrepMemo) {
+        nextStepGo = 'step3'; nextStepText = '3단계: 이번 회차 주제·예습 읽기'; nextCtaText = '예습 메모 쓰기 →';
+      } else if (isConfirmed && hasPrepMemo && mySentThisRound.length === 0) {
+        nextStepGo = 'step4'; nextStepText = '4단계: 현장 60분 집필 & 첨삭 보내기'; nextCtaText = '집필·첨삭 열기 →';
+      } else if (myInboxAll.length > 0) {
+        nextStepGo = 'step5'; nextStepText = '5단계: 받은 첨삭 복습하기'; nextCtaText = '내 첨삭함 보기 →';
+      }
+
+      // Home Hero
+      const tObj = getEffectiveTopic(r);
+      document.getElementById('hero-round-pill').textContent = isConfirmed ? `${roundLabel} · 일정 확정` : `${roundLabel} · 준비 중`;
+      document.getElementById('hero-member-count').textContent = `참여 ${totalMembers}명`;
+      document.getElementById('hero-next-title').textContent = nextStepText;
+      const ctaBtn = document.getElementById('hero-cta-btn');
+      ctaBtn.setAttribute('data-go', nextStepGo);
+      ctaBtn.textContent = nextCtaText;
+
+      document.getElementById('hero-schedule-line').textContent = isConfirmed
+        ? `📅 확정: ${r.confirmedSchedule}`
+        : (hasScheduleOpts
+          ? `📅 후보 ${roomState.scheduleOptions.length}개 투표 중 · 2단계에서 확정해 주세요`
+          : '📅 아직 정해진 일정이 없어요 · 2단계에서 첫 후보를 올려 보세요');
+
+      document.getElementById('hero-member-chips').innerHTML = members.map(m =>
+        `<span class="member-chip-dark ${m === identity.nickname ? 'me' : ''}">${escapeHtml(m)}${m === identity.nickname ? ' (나)' : ''}</span>`
+      ).join('');
+      document.getElementById('hero-members-label').textContent = totalMembers > 1
+        ? '입장한 스터디원'
+        : '아직 나만 입장했어요';
+
+      // Home Step Cards live badges
+      document.getElementById('home-b1').textContent = `${doneModCount}/7 완료`;
+      document.getElementById('home-p1').style.width = `${Math.round((doneModCount / 7) * 100)}%`;
+      document.getElementById('home-num-1').parentElement.classList.toggle('done', doneModCount === 7);
+
+      const topOpt = [...roomState.scheduleOptions].sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0))[0];
+      if (isConfirmed) {
+        document.getElementById('home-b2').textContent = '확정 완료';
+        document.getElementById('home-b2').className = 'step-badge teal';
+        document.getElementById('home-d2').textContent = r.confirmedSchedule;
+      } else {
+        document.getElementById('home-b2').textContent = topOpt ? `최다 ${topOpt.votes?.length || 0}/${totalMembers}명` : '후보 없음';
+        document.getElementById('home-b2').className = 'step-badge indigo';
+        document.getElementById('home-d2').textContent = topOpt
+          ? `후보 ${roomState.scheduleOptions.length}개 · 우리끼리 투표하고 확정해요`
+          : '원하는 날짜·장소를 올리고 투표해 확정해요';
+      }
+
+      document.getElementById('home-b3').textContent = hasPrepMemo ? '예습 메모 ✓' : '준비';
+      document.getElementById('home-d3').textContent = tObj.topic || '주제 확인하고 핵심 5줄만 가볍게 메모해 오기';
+
+      document.getElementById('home-b4').textContent = peers.length
+        ? `보낸 첨삭 ${sentPeerCount}/${peers.length}명`
+        : `보낸 첨삭 ${mySentThisRound.length}건`;
+
+      document.getElementById('home-b5').textContent = `받은 첨삭 ${myInboxAll.length}건`;
+      document.getElementById('home-d5').textContent = localData.oneLineImprove
+        ? `한 줄 개선점: ${localData.oneLineImprove}`
+        : '동료 첨삭과 개인 AI 첨삭 메모를 나란히 복습해요';
+
+      document.getElementById('home-d6').textContent = `지난 기록 ${roomState.rounds.length}개 보관 중 · 새 회차 일정부터 다시 시작해요`;
+
+      // Individual Views
+      renderStep1Modules();
+      renderStep2Schedule(r, totalMembers);
+      renderStep3Topic(r, tObj);
+      renderStep4(r, peers);
+      renderStep5Inbox(myInboxAll);
+      renderStep6Archive();
+    }
+
+    /* ----- STEP 1 ----- */
+    function renderStep1Modules() {
+      const doneCount = MODULES.filter(m => localData.completedModules[m.id]).length;
+      document.getElementById('s1-progress-tag').textContent = `${doneCount} / 7 완료`;
+      document.getElementById('mod-chip-bar').innerHTML = MODULES.map(m => {
+        const done = !!localData.completedModules[m.id];
+        return `<button type="button" class="mod-chip ${currentMod === m.id ? 'active' : ''} ${done ? 'done' : ''}" data-select-mod="${m.id}">${done ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      MODULES.forEach(m => {
+        const panel = document.getElementById(`mod-panel-${m.id}`);
+        if (panel) panel.style.display = (currentMod === m.id) ? 'block' : 'none';
+        const btn = document.getElementById(`btn-done-${m.id}`);
+        if (btn) {
+          const done = !!localData.completedModules[m.id];
+          btn.textContent = done ? '✓ 완료됨' : '○ 완료 표시';
+          btn.className = done ? 'btn sm teal' : 'btn sm';
+        }
+        renderModuleQuiz(m.id);
+      });
+
+      // Dynamic Module-to-Module footer (Step 2 only on Module 7!)
+      const modIdx = Math.max(0, MODULES.findIndex(m => m.id === currentMod));
+      const footer = document.getElementById('s1-nav-footer');
+      if (footer) {
+        const leftBtn = modIdx === 0
+          ? `<button type="button" class="btn" data-go="home">‹ 홈으로</button>`
+          : `<button type="button" class="btn" data-step-mod="${MODULES[modIdx - 1].id}">← 이전 모듈 (모듈 ${modIdx})</button>`;
+        const rightBtn = modIdx < MODULES.length - 1
+          ? `<button type="button" class="btn primary" data-step-mod="${MODULES[modIdx + 1].id}">다음 모듈 (모듈 ${modIdx + 2}) →</button>`
+          : `<button type="button" class="btn primary" data-go="step2">2단계: 다음 일정 · 장소 합의 →</button>`;
+        footer.innerHTML = leftBtn + rightBtn;
+      }
+    }
+
+    function renderModuleQuiz(modId) {
+      const box = document.getElementById(`quiz-box-${modId}`);
+      const list = MODULE_QUIZZES[modId] || [];
+      if (!box || !list.length) return;
+      const ansMap = localData.moduleQuizAnswers[modId] || {};
+      const answeredCount = Object.keys(ansMap).length;
+      const correctCount = list.filter((it, idx) => ansMap[idx] === it.ans).length;
+
+      box.innerHTML = `
+        <div class="quiz-head">
+          <strong>🎮 3초 이해도 미니 퀴즈 (${correctCount}/${list.length} 맞춤 · 등수 없음)</strong>
+          ${answeredCount > 0 ? `<button type="button" class="btn sm" data-reset-mquiz="${modId}">다시 풀기</button>` : '<span class="muted">가볍게 눌러 확인해 보세요</span>'}
+        </div>
+        ${list.map((it, qi) => {
+          const picked = ansMap[qi];
+          const isAnswered = picked !== undefined;
+          const isOk = picked === it.ans;
+          return `
+            <div class="quiz-item">
+              <div class="quiz-q">Q${qi + 1}. ${escapeHtml(it.q)}</div>
+              <div class="quiz-opts">
+                ${it.opts.map((opt, oi) => {
+                  let cls = 'quiz-opt';
+                  if (isAnswered) {
+                    if (oi === picked && isOk) cls += ' correct';
+                    else if (oi === picked && !isOk) cls += ' wrong';
+                    else if (oi === it.ans) cls += ' reveal-correct';
+                  }
+                  return `<button type="button" class="${cls}" data-mquiz="${modId}|${qi}|${oi}">${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${isAnswered ? `<div class="quiz-feedback ${isOk ? 'ok' : 'no'}"><strong>${isOk ? '정답!' : '아쉬워요!'}</strong> ${escapeHtml(it.exp)}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderTopicQuiz(r, w) {
+      const box = document.getElementById('s3-topic-quiz-body');
+      const resetBtn = document.getElementById('btn-reset-topic-quiz');
+      const quizzes = Array.isArray(w && w.quizzes) ? w.quizzes.filter(q => q && q.question && Array.isArray(q.options) && q.options.length) : [];
+      if (!quizzes.length) {
+        resetBtn.style.display = 'none';
+        box.innerHTML = '<div class="muted">아직 등록된 회차 퀴즈가 없어요. 주제가 올라오면 함께 나타납니다.</div>';
+        return;
+      }
+      const rk = r?.id || 'round_1';
+      const ansMap = localData.topicQuizAnswers[rk] || {};
+      const answeredCount = Object.keys(ansMap).length;
+      resetBtn.style.display = answeredCount > 0 ? 'inline-flex' : 'none';
+
+      box.innerHTML = quizzes.map((it, qi) => {
+        const picked = ansMap[qi];
+        const isAnswered = picked !== undefined;
+        const ansIdx = Number(it.answer || 0);
+        const isOk = picked === ansIdx;
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q">Q${qi + 1}. ${escapeHtml(it.question)}</div>
+            <div class="quiz-opts">
+              ${it.options.map((opt, oi) => {
+                let cls = 'quiz-opt';
+                if (isAnswered) {
+                  if (oi === picked && isOk) cls += ' correct';
+                  else if (oi === picked && !isOk) cls += ' wrong';
+                  else if (oi === ansIdx) cls += ' reveal-correct';
+                }
+                return `<button type="button" class="${cls}" data-tquiz="${escapeHtml(rk)}|${qi}|${oi}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${isAnswered ? `<div class="quiz-feedback ${isOk ? 'ok' : 'no'}"><strong>${isOk ? '정답!' : '아쉬워요!'}</strong> ${escapeHtml(it.explanation || '핵심 내용을 다시 한 번 확인해 보세요.')}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTypeTab(key) {
+      const data = TYPE_DATA[key] || TYPE_DATA.solve;
+      document.getElementById('type-tab-bar').innerHTML = Object.entries({
+        solve: '문제해결형', ncs: 'NCS·기관역할형', debate: '찬반논쟁형',
+        cause: '원인분석형', compare: '비교분석형', passage: '제시문 추론형'
+      }).map(([k, label]) => `<button type="button" class="seg-tab ${k === key ? 'active' : ''}" data-type-tab="${k}">${label}</button>`).join('');
+      document.getElementById('type-tab-body').innerHTML = `
+        <strong class="c-title">${escapeHtml(data.title)}</strong>
+        <ul class="clean-list" style="margin:0;">${data.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+      `;
+    }
+
+    function renderTopicFilter(kind) {
+      document.getElementById('topic-filter-bar').innerHTML = [
+        ['core', '8대 핵심 주제군'],
+        ['classic', '기출 6선 힌트'],
+        ['practice', '연습 논제 15선']
+      ].map(([k, label]) => `<button type="button" class="seg-tab ${k === kind ? 'active' : ''}" data-topic-filter="${k}">${label}</button>`).join('');
+
+      let html = '';
+      if (kind === 'core') {
+        html = `<div class="table-wrap"><table class="data-table"><thead><tr><th>주제군</th><th>핵심 트레이드오프</th><th>체크 지표</th></tr></thead><tbody>` +
+          CORE_TOPICS.map(r => `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('') +
+          `</tbody></table></div>`;
+      } else if (kind === 'classic') {
+        html = `<div class="table-wrap"><table class="data-table"><thead><tr><th>기출 논제</th><th>핵심 구성 힌트</th></tr></thead><tbody>` +
+          CLASSIC_EXAMS.map(r => `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td></tr>`).join('') +
+          `</tbody></table></div>`;
+      } else {
+        html = `<ol class="clean-list">${PRACTICE_TOPICS.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ol>`;
+      }
+      document.getElementById('topic-filter-body').innerHTML = html;
+    }
+
+    function renderIssuePatterns() {
+      document.getElementById('issue-patterns-list').innerHTML = ISSUE_PATTERNS.map((p, i) => `
+        <details class="acc" ${i === 0 ? 'open' : ''}>
+          <summary>${escapeHtml(p.t)}</summary>
+          <div class="acc-body">${escapeHtml(p.b)}</div>
+        </details>
+      `).join('');
+    }
+
+    function renderCharCalc(targetIdTabs, targetIdBody, selectedTotal) {
+      const totals = [1000, 1200, 1600, 1800];
+      document.getElementById(targetIdTabs).innerHTML = totals.map(t =>
+        `<button type="button" class="seg-tab ${t === selectedTotal ? 'active' : ''}" data-char-calc="${t}" data-calc-target="${targetIdTabs}|${targetIdBody}">${t.toLocaleString()}자</button>`
+      ).join('');
+      const intro = Math.round(selectedTotal * 0.125);
+      const bodyEach = Math.round(selectedTotal * 0.25);
+      const concl = selectedTotal - intro - bodyEach * 3;
+      const lines = Math.round(selectedTotal / 40);
+      const pageEst = selectedTotal <= 1000 ? '약 1쪽' : (selectedTotal <= 1600 ? '약 1~1.5쪽' : '약 1.5~2쪽');
+      document.getElementById(targetIdBody).innerHTML = `
+        <div style="font-size:13.5px;">
+          <strong>총 ${selectedTotal.toLocaleString()}자</strong> · 줄글 답안지 (A4·B4 등 시험지 규격에 맞게) 기준 약 <strong>${lines}줄</strong> (${pageEst}, 1줄 약 40자 추정)
+          <div class="muted" style="margin-top:2px;">※ 60분 실전 기준: 개요 10분 · <strong>본 집필 45분</strong> · 퇴고 5분</div>
+          <ul class="clean-list" style="margin-top:6px;">
+            <li><strong>서론 (12.5%):</strong> 약 ${intro}자 (${Math.max(4, Math.round(intro / 40))}줄 · 약 6분)</li>
+            <li><strong>본론 1 (25%):</strong> 약 ${bodyEach}자 (${Math.round(bodyEach / 40)}줄 · 약 11분)</li>
+            <li><strong>본론 2 (25%):</strong> 약 ${bodyEach}자 (${Math.round(bodyEach / 40)}줄 · 약 11분)</li>
+            <li><strong>본론 3 (25%):</strong> 약 ${bodyEach}자 (${Math.round(bodyEach / 40)}줄 · 약 11분)</li>
+            <li><strong>결론 (12.5%):</strong> 약 ${concl}자 (${Math.max(4, Math.round(concl / 40))}줄 · 약 6분)</li>
+          </ul>
+          ${selectedTotal === 1000 ? '<div class="muted">※ 1,000자 2본론형은 서론 200자 · 본론1 400자 · 본론2 300자 · 결론 100자 분할도 권장됩니다.</div>' : ''}
+        </div>
+      `;
+    }
+
+    function renderChecklistsAndRubric() {
+      const preDone = PRE_CHECKS.filter((_, i) => localData.preChecks[i]).length;
+      document.getElementById('pre-check-count').textContent = `${preDone} / ${PRE_CHECKS.length}`;
+      document.getElementById('pre-checklist-box').innerHTML = PRE_CHECKS.map((txt, i) => `
+        <label class="check-item ${localData.preChecks[i] ? 'checked' : ''}">
+          <input type="checkbox" data-pre-check="${i}" ${localData.preChecks[i] ? 'checked' : ''} />
+          <span>${escapeHtml(txt)}</span>
+        </label>
+      `).join('');
+
+      const postDone = POST_CHECKS.filter((_, i) => localData.postChecks[i]).length;
+      document.getElementById('post-check-count').textContent = `${postDone} / ${POST_CHECKS.length}`;
+      document.getElementById('post-checklist-box').innerHTML = POST_CHECKS.map((txt, i) => `
+        <label class="check-item ${localData.postChecks[i] ? 'checked' : ''}">
+          <input type="checkbox" data-post-check="${i}" ${localData.postChecks[i] ? 'checked' : ''} />
+          <span>${escapeHtml(txt)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('viewpoint-box').innerHTML = VIEWPOINT_ITEMS.map((v, i) => `
+        <label class="check-item ${localData.focusTags[v.key] ? 'checked' : ''}">
+          <input type="checkbox" data-focus-tag="${escapeHtml(v.key)}" ${localData.focusTags[v.key] ? 'checked' : ''} />
+          <span><strong>${i + 1}. ${escapeHtml(v.key)}</strong><br /><span class="muted">${escapeHtml(v.desc)}</span></span>
+        </label>
+      `).join('');
+    }
+
+    /* ----- STEP 2 ----- */
+    function renderStep2Schedule(r, totalMembers) {
+      document.getElementById('s2-round-title').textContent = r ? `${r.roundNumber}회차` : '1회차';
+      document.getElementById('s2-member-pill').textContent = `참여 ${totalMembers}명`;
+
+      const banner = document.getElementById('s2-confirmed-banner');
+      if (r && r.confirmedSchedule) {
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong class="c-title">✅ 확정된 모임 일정 · 장소</strong><strong>${escapeHtml(r.confirmedSchedule)}</strong>`;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const opts = [...roomState.scheduleOptions].sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0));
+      const list = document.getElementById('s2-options-list');
+      if (!opts.length) {
+        list.innerHTML = '<div class="empty-box" style="margin-bottom:12px;"><strong>아직 등록된 일정·장소 후보가 없어요.</strong><br />우리끼리 첫 후보를 올려 보세요.</div>';
+        return;
+      }
+
+      list.innerHTML = opts.map(o => {
+        const votes = Array.isArray(o.votes) ? o.votes : [];
+        const votedByMe = votes.includes(identity.nickname);
+        const isConfirmed = r && r.confirmedOptionId === o.id;
+        const pct = totalMembers > 0 ? Math.min(100, Math.round((votes.length / totalMembers) * 100)) : 0;
+        return `
+          <div class="sched-card ${isConfirmed ? 'confirmed' : ''}">
+            <div class="sched-top">
+              <div>
+                <div class="sched-when">${isConfirmed ? '✅ ' : ''}${escapeHtml(formatDateKor(o.date))} ${escapeHtml(o.time)}</div>
+                <div class="sched-place">📍 ${escapeHtml(o.place)}${o.memo ? ` · ${escapeHtml(o.memo)}` : ''}</div>
+              </div>
+              <span class="vote-tally">${votes.length}/${totalMembers}명</span>
+            </div>
+            <div class="vote-bar"><div style="width:${pct}%"></div></div>
+            <div class="voter-list">
+              ${votes.length
+                ? votes.map(v => `<span class="voter-chip ${v === identity.nickname ? 'me' : ''}">${escapeHtml(v)}</span>`).join('')
+                : '<span class="muted">아직 투표자가 없습니다.</span>'}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn sm ${votedByMe ? 'primary' : ''}" data-vote-opt="${escapeHtml(o.id)}">${votedByMe ? '✓ 투표 취소' : '투표하기'}</button>
+              <button type="button" class="btn sm ${isConfirmed ? 'teal' : ''}" data-confirm-opt="${escapeHtml(o.id)}">${isConfirmed ? '확정됨' : '이 일정으로 확정'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ----- STEP 3 ----- */
+    function renderStep3Topic(r, w) {
+      const readingsHtml = (Array.isArray(w.readings) && w.readings.length)
+        ? w.readings.map(rd => `<div class="reading-item"><a href="${escapeHtml(rd.url || '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(rd.title || '참고자료')} ↗</a>${rd.summary ? `<p>${escapeHtml(rd.summary)}</p>` : ''}</div>`).join('')
+        : '<div class="muted">사전 읽기 링크는 확정 후 essay_topics.json 연동 시 자동 표시됩니다.</div>';
+
+      const statsHtml = (Array.isArray(w.key_stats) && w.key_stats.length)
+        ? `<ul class="clean-list" style="margin:0;">${w.key_stats.map(s => `<li><strong>${escapeHtml(s.label || '')}:</strong> ${escapeHtml(s.value || '')} <span class="muted">(${escapeHtml(s.source || '출처')})</span></li>`).join('')}</ul>`
+        : '<div class="muted">확정 주제와 함께 출처가 명시된 핵심 수치가 표시됩니다.</div>';
+
+      const kwHtml = (Array.isArray(w.keywords) && w.keywords.length)
+        ? w.keywords.map(k => `<span class="tag indigo">${escapeHtml(k)}</span>`).join(' ')
+        : '';
+
+      const prosHtml = (Array.isArray(w.pros) && w.pros.length)
+        ? `<ul class="clean-list" style="margin:0;">${w.pros.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`
+        : '<span class="muted">주제 확정 후 반영</span>';
+
+      const consHtml = (Array.isArray(w.cons) && w.cons.length)
+        ? `<ul class="clean-list" style="margin:0;">${w.cons.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>`
+        : '<span class="muted">주제 확정 후 반영</span>';
+
+      const discHtml = (Array.isArray(w.discussion_questions) && w.discussion_questions.length)
+        ? `<ol class="clean-list" style="margin:0;">${w.discussion_questions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ol>`
+        : '';
+
+      document.getElementById('s3-topic-body').innerHTML = `
+        <div class="topic-hero">
+          <div class="btn-row" style="gap:6px;">
+            <span class="tag indigo">${escapeHtml(r ? `${r.roundNumber}회차` : (w.week || '이번 회차'))}</span>
+            <span class="tag amber">${escapeHtml(r && r.status === 'confirmed' ? '일정 확정됨' : (w.status || '안내'))}</span>
+          </div>
+          <div class="topic-title">${escapeHtml(w.topic || '')}</div>
+          <div class="muted">📅 ${escapeHtml(r && r.confirmedSchedule ? r.confirmedSchedule : (w.place_time || w.date || '일정 조율 중'))}</div>
+          ${w.background ? `<p style="margin:8px 0 0; font-size:13.5px; color:#1e293b;">${escapeHtml(w.background)}</p>` : ''}
+        </div>
+
+        <div class="card">
+          <h3>사전 읽기 자료</h3>
+          ${readingsHtml}
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="callout" style="margin:0;">
+            <strong class="c-title">핵심 수치 · 출처</strong>
+            ${statsHtml}
+          </div>
+          <div class="callout indigo" style="margin:0;">
+            <strong class="c-title">경제 · 경영 키워드 &amp; 60분 구성 팁</strong>
+            <div style="margin-bottom:6px;">${kwHtml}</div>
+            ${w.structure_tips ? `<p style="margin:0; font-size:13px;">${escapeHtml(w.structure_tips)}</p>` : ''}
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="callout teal" style="margin:0;">
+            <strong class="c-title">찬성 / 기대 논거</strong>
+            ${prosHtml}
+          </div>
+          <div class="callout warn" style="margin:0;">
+            <strong class="c-title">반대 / 한계 · 재반박</strong>
+            ${consHtml}
+            ${w.rebuttal ? `<p style="margin:6px 0 0; font-size:12.8px;"><strong>재반박 포인트:</strong> ${escapeHtml(w.rebuttal)}</p>` : ''}
+          </div>
+        </div>
+
+        ${discHtml ? `<div class="card"><h3>대면 토론 질문 3개</h3>${discHtml}</div>` : ''}
+      `;
+
+      // Prefill edit form
+      document.getElementById('ed-topic-title').value = w.topic || '';
+      document.getElementById('ed-topic-bg').value = w.background || '';
+      document.getElementById('ed-topic-tips').value = w.structure_tips || '';
+
+      // Flashcards
+      const cards = buildFlashcards(w);
+      if (flashIdx >= cards.length) flashIdx = 0;
+      const c = cards[flashIdx];
+      document.getElementById('flash-counter').textContent = `${flashIdx + 1} / ${cards.length}`;
+      document.getElementById('flashcard-area').innerHTML = `
+        <div class="flashcard ${flashFlipped ? 'flipped' : ''}" id="active-flashcard">
+          <div class="tag ${flashFlipped ? 'teal' : 'indigo'}" style="margin-bottom:6px;">${escapeHtml(c.label)}</div>
+          <div class="flash-q">${escapeHtml(c.q)}</div>
+          ${flashFlipped ? `<div class="flash-a">${escapeHtml(c.a)}</div>` : `<div class="muted" style="margin-top:8px;">카드를 눌러 핵심 힌트를 확인하세요</div>`}
+        </div>
+      `;
+
+      // Topic mini quiz from essay_topics.json (empty message if none)
+      renderTopicQuiz(r, w);
+
+      // Prep memo
+      const memoKey = r?.id || 'r1';
+      const memoEl = document.getElementById('s3-prep-memo');
+      if (document.activeElement !== memoEl) {
+        memoEl.value = localData.prepMemos[memoKey] || '';
+      }
+    }
+
+    function buildFlashcards(w) {
+      const kw = (w.keywords || []).join(', ') || '경제·경영 메커니즘, 트레이드오프';
+      const pros = (w.pros || []).join(' / ') || '효율·안정 측면 기대효과';
+      const cons = (w.cons || []).join(' / ') || '접근성·형평성·풍선효과 우려';
+      const dq = (w.discussion_questions && w.discussion_questions[0]) || '핵심 메커니즘은 무엇인가요?';
+      return [
+        { label: '키워드 점검', q: '이번 논제에 꼭 녹여야 할 경제·경영 키워드는?', a: kw },
+        { label: '균형 · 찬반 점검', q: '찬성(기대) 논거와 반대(한계) 논거를 한 문장씩 말해보세요.', a: `기대: ${pros}\n한계: ${cons}` },
+        { label: '재반박 점검', q: '상대 논리에 대한 나의 재반박 포인트는?', a: w.rebuttal || '단순 규제·차단보다 유인 설계와 단계적 보완책을 함께 제시합니다.' },
+        { label: '토론 · 구성 점검', q: dq, a: w.structure_tips || '10분 개요 → 서론 → 본론(OREO) → 결론(재정의)' }
+      ];
+    }
+
+    /* ----- STEP 4 ----- */
+    function renderStep4(r, peers) {
+      document.getElementById('s4-improve-text').textContent = localData.oneLineImprove
+        ? localData.oneLineImprove
+        : '아직 등록된 한 줄 개선점이 없습니다. 5단계 첨삭함에서 적어두면 집필 전에 바로 여기 표시됩니다.';
+
+      // One-tap recipient pills (exclude self)
+      const mySent = roomState.feedbacks.filter(f => f.roundId === (r?.id) && f.fromMember === identity.nickname);
+      const sentSet = new Set(mySent.map(f => f.toMember));
+
+      if (!selectedRecipient || selectedRecipient === identity.nickname || !peers.includes(selectedRecipient)) {
+        selectedRecipient = peers.find(p => !sentSet.has(p)) || peers[0] || '';
+      }
+
+      document.getElementById('s4-sent-tally').textContent = peers.length ? `보낸 첨삭 ${sentSet.size}/${peers.length}명` : `보낸 첨삭 ${mySent.length}건`;
+
+      const recBox = document.getElementById('recipient-pills');
+      if (!peers.length) {
+        recBox.innerHTML = '<span class="muted">아직 다른 멤버가 없습니다. 아래에 이름을 직접 입력해 추가하세요.</span>';
+      } else {
+        recBox.innerHTML = peers.map(p => {
+          const isSent = sentSet.has(p);
+          const isSel = selectedRecipient === p;
+          return `<button type="button" class="recipient-pill ${isSel ? 'selected' : ''}" data-pick-recipient="${escapeHtml(p)}">
+            <span>${escapeHtml(p)}</span>
+            ${isSent ? '<span class="sent-mark">✓ 전송됨</span>' : ''}
+          </button>`;
+        }).join('');
+      }
+
+      // Qualitative viewpoint tag toggles
+      document.getElementById('fb-tag-pills').innerHTML = TAG_ORDER.map(t => {
+        const active = selectedFbTags.includes(t);
+        return `<button type="button" class="tag-toggle ${active ? 'active' : ''}" data-toggle-fbtag="${escapeHtml(t)}">${active ? '✓ ' : ''}${escapeHtml(t)}</button>`;
+      }).join('');
+
+      // 1-tap quick pitfall tags
+      document.getElementById('fb-pitfall-pills').innerHTML = PITFALL_TAGS.map(t => {
+        const active = selectedPitfallTags.includes(t);
+        return `<button type="button" class="tag-toggle ${active ? 'active' : ''}" style="${active ? 'background:var(--surface-amber);border-color:var(--amber);color:#92400e;' : ''}" data-toggle-pitfall="${escapeHtml(t)}">${active ? '✓ ' : ''}${escapeHtml(t)}</button>`;
+      }).join('');
+
+      // Sync personal AI draft input
+      const aiDraftEl = document.getElementById('s4-ai-draft');
+      if (aiDraftEl && document.activeElement !== aiDraftEl) {
+        aiDraftEl.value = localData.aiDrafts[r?.id || 'round_1'] || '';
+      }
+
+      // Sent list
+      const sentBox = document.getElementById('s4-sent-list');
+      if (!mySent.length) {
+        sentBox.innerHTML = '<div class="empty-box">아직 이번 회차에 보낸 첨삭이 없습니다.</div>';
+      } else {
+        sentBox.innerHTML = mySent.map(f => `
+          <div class="fb-card" style="border-left-color:var(--teal);">
+            <div class="fb-head">
+              <span class="fb-from">→ ${escapeHtml(f.toMember)}님에게 보냄</span>
+              <span class="fb-time">${formatTimeAgo(f.createdAt)}</span>
+            </div>
+            ${(f.tags || []).length ? `<div style="margin-bottom:4px;">${f.tags.map(t => `<span class="tag teal">${escapeHtml(t)}</span>`).join(' ')}</div>` : ''}
+            ${renderFeedbackBodyHtml(f)}
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ----- STEP 5 ----- */
+    function renderStep5Inbox(myInbox) {
+      document.getElementById('s5-my-name').textContent = identity.nickname;
+      document.getElementById('s5-total-count').textContent = `받은 첨삭 ${myInbox.length}건`;
+
+      const impInput = document.getElementById('s5-improve-input');
+      if (document.activeElement !== impInput) impInput.value = localData.oneLineImprove || '';
+
+      const r = getActiveRound();
+      const rk = r?.id || 'round_1';
+      document.getElementById('s5-ai-round-label').textContent = r ? `${r.roundNumber}회차` : '1회차';
+      const aiMemoEl = document.getElementById('s5-ai-memo');
+      if (aiMemoEl && document.activeElement !== aiMemoEl) {
+        aiMemoEl.value = localData.aiCritiques[rk] || '';
+      }
+
+      const box = document.getElementById('s5-inbox-groups');
+      if (!myInbox.length) {
+        box.innerHTML = '<div class="empty-box" style="margin-bottom:12px;">아직 받은 첨삭이 없습니다.<br />4단계에서 동료가 첨삭을 보내면 이 화면에 실시간으로 도착합니다!</div>';
+        return;
+      }
+
+      // Group by roundId
+      const groups = new Map();
+      myInbox.forEach(f => {
+        const k = f.roundId || 'unknown';
+        if (!groups.has(k)) groups.set(k, { roundId: k, roundNumber: f.roundNumber || 1, topicTitle: f.topicTitle || '회차 논제', items: [] });
+        groups.get(k).items.push(f);
+      });
+
+      const sortedGroups = [...groups.values()].sort((a, b) => b.roundNumber - a.roundNumber);
+      box.innerHTML = sortedGroups.map(g => `
+        <div class="card">
+          <div class="btn-row" style="justify-content:space-between; margin-bottom:6px;">
+            <span class="tag indigo">${g.roundNumber}회차</span>
+            <span class="muted">${g.items.length}건</span>
+          </div>
+          <h3 style="font-size:15px; margin-bottom:10px;">${escapeHtml(g.topicTitle)}</h3>
+          ${g.items.map(f => `
+            <div class="fb-card">
+              <div class="fb-head">
+                <span class="fb-from">✉️ ${escapeHtml(f.fromMember)}님의 첨삭</span>
+                <span class="fb-time">${formatTimeAgo(f.createdAt)}</span>
+              </div>
+              ${(f.tags || []).length ? `<div style="margin-bottom:4px;">${f.tags.map(t => `<span class="tag indigo">${escapeHtml(t)}</span>`).join(' ')}</div>` : ''}
+              ${renderFeedbackBodyHtml(f)}
+            </div>
+          `).join('')}
+          <div class="field" style="margin:10px 0 0;">
+            <label>복습 · 보완 메모 (다시 보기)</label>
+            <textarea data-review-memo="${escapeHtml(g.roundId)}" style="min-height:68px;" placeholder="이 회차 첨삭을 보고 다시 챙길 개념·수치·개선 방향을 남겨 두세요.">${escapeHtml(localData.reviewMemos[g.roundId] || '')}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ----- STEP 6 ----- */
+    function renderStep6Archive() {
+      const maxNum = roomState.rounds.reduce((m, r) => Math.max(m, r.roundNumber || 0), 0);
+      document.getElementById('s6-next-round-label').textContent = `${maxNum + 1}회차`;
+      document.getElementById('s6-archive-count').textContent = `총 ${roomState.rounds.length}개 회차`;
+
+      const list = document.getElementById('s6-archive-list');
+      list.innerHTML = roomState.rounds.map(r => {
+        const isCurrent = r.id === roomState.activeRoundId;
+        const fbCount = roomState.feedbacks.filter(f => f.roundId === r.id).length;
+        const t = getEffectiveTopic(r);
+        return `
+          <div class="sched-card ${isCurrent ? 'confirmed' : ''}" style="margin-bottom:8px;">
+            <div class="sched-top">
+              <div>
+                <div class="sched-when">${r.roundNumber}회차 ${isCurrent ? '<span class="tag teal">현재</span>' : ''}</div>
+                <div class="sched-place">${escapeHtml(r.confirmedSchedule || '일정 미확정')} · 첨삭 ${fbCount}건</div>
+                <div class="muted" style="margin-top:2px;">${escapeHtml(t.topic || '')}</div>
+              </div>
+              ${isCurrent ? '' : `<button type="button" class="btn sm" data-switch-round="${escapeHtml(r.id)}">보기</button>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFeedbackBodyHtml(f) {
+      const c = f && f.criteria ? f.criteria : null;
+      const parts = [];
+      if (c) {
+        if (c.logic) parts.push(`<div class="fb-section"><strong>① 경제·경영 논리</strong>${escapeHtml(c.logic)}</div>`);
+        if (c.balance) parts.push(`<div class="fb-section"><strong>② 균형·트레이드오프</strong>${escapeHtml(c.balance)}</div>`);
+        if (c.role) parts.push(`<div class="fb-section"><strong>③ 정책·기관 역할 연결</strong>${escapeHtml(c.role)}</div>`);
+        if (c.data) parts.push(`<div class="fb-section"><strong>④ 근거 수치·팩트</strong>${escapeHtml(c.data)}</div>`);
+      }
+      if (f.strength) parts.push(`<div class="fb-section"><strong>잘된 점 / 한마디</strong>${escapeHtml(f.strength)}</div>`);
+      if (f.comment) parts.push(`<div class="fb-section"><strong>보완할 점 / 코멘트</strong>${escapeHtml(f.comment)}</div>`);
+      if (f.idea) parts.push(`<div class="fb-section"><strong>추천 아이디어</strong>${escapeHtml(f.idea)}</div>`);
+      if (Array.isArray(f.pitfalls) && f.pitfalls.length) {
+        parts.unshift(`<div style="margin-bottom:5px;">${f.pitfalls.map(p => `<span class="tag amber">△ ${escapeHtml(p)}</span>`).join(' ')}</div>`);
+      }
+      return parts.join('') || '<div class="muted">—</div>';
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return '';
+      const diffMin = Math.floor((Date.now() - ts) / 60000);
+      if (diffMin < 1) return '방금 전';
+      if (diffMin < 60) return `${diffMin}분 전`;
+      const diffH = Math.floor(diffMin / 60);
+      if (diffH < 24) return `${diffH}시간 전`;
+      const d = new Date(ts);
+      return `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    /* =====================================================================
+       ⏱️ 60-MINUTE TIMER + WEB AUDIO BEEP
+       ===================================================================== */
+    let currentTimerMode = '60';
+    let remaining = TIMER_MODES['60'].total;
+    let timerInterval = null;
+    let timerMuted = false;
+    let lastStageIdx = -1;
+
+    function beep() {
+      if (timerMuted) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 220);
+      } catch (e) {}
+    }
+
+    function formatSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      const mode = TIMER_MODES[currentTimerMode];
+      const elapsed = mode.total - remaining;
+      let activeIdx = 0;
+      mode.stages.forEach((st, idx) => {
+        if (elapsed >= st.start) activeIdx = idx;
+      });
+      const st = mode.stages[activeIdx];
+      document.getElementById('timer-display').textContent = formatSec(remaining);
+      document.getElementById('timer-sub').textContent = mode.sub;
+      document.getElementById('timer-stage-label').textContent = remaining === 0
+        ? '⏰ 시간 종료! 아래에서 상대방 첨삭을 보내세요'
+        : (remaining === mode.total ? `대기 중 · ${st.name} (${st.desc})` : `진행 중 · ${st.name} (${st.desc})`);
+
+      document.getElementById('timer-progress-bar').innerHTML = mode.stages.map((seg, i) => {
+        const w = ((seg.end - seg.start) / mode.total) * 100;
+        return `<div class="timer-progress-seg ${i <= activeIdx && remaining < mode.total ? 'active' : ''}" style="width:${w}%; background:${seg.color};"></div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-tmode]').forEach(btn => {
+        btn.classList.toggle('primary', btn.getAttribute('data-tmode') === currentTimerMode);
+      });
+
+      if (timerInterval && activeIdx !== lastStageIdx && remaining < mode.total) {
+        beep();
+        showToast(`단계 전환: ${st.name} (${st.desc})`);
+      }
+      lastStageIdx = activeIdx;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    /* =====================================================================
+       🌐 AUTO-FETCH ./essay_topics.json (Graceful fallback offline)
+       ===================================================================== */
+    function fetchWeeklyTopics(isManual) {
+      const canFetch = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      if (!canFetch) {
+        document.getElementById('s3-sync-status').textContent = '오프라인 · 기본 안내 표시 중 (GitHub Pages 배포 시 essay_topics.json 자동 동기화)';
+        if (isManual) showToast('오프라인 파일에서는 기본 안내가 표시됩니다.');
+        return;
+      }
+      fetch(`./essay_topics.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(data => {
+          if (data && Array.isArray(data.weeks) && data.weeks.length) {
+            topicsState = data;
+            document.getElementById('s3-sync-status').textContent = `essay_topics.json 동기화 완료 · 기준일 ${data.updated_at || todayStr()}`;
+            renderAll();
+            if (isManual) showToast('주제 자료를 새로고침했습니다.');
+          } else {
+            throw new Error('empty');
+          }
+        })
+        .catch(() => {
+          document.getElementById('s3-sync-status').textContent = '기본 안내 표시 중 (essay_topics.json 연결 대기)';
+          if (isManual) showToast('공유 주제 파일이 없어 기본 안내를 표시합니다.');
+        });
+    }
+
+    /* =====================================================================
+       🎯 EVENT DELEGATION & LISTENERS
+       ===================================================================== */
+    document.getElementById('btn-home-back').addEventListener('click', () => goView('home'));
+
+    document.getElementById('btn-open-entry').addEventListener('click', () => {
+      document.getElementById('in-room-code').value = identity.roomCode;
+      document.getElementById('in-nickname').value = identity.nickname;
+      document.getElementById('entry-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-entry').addEventListener('click', () => {
+      document.getElementById('entry-modal').classList.remove('open');
+    });
+    document.getElementById('entry-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'entry-modal') e.target.classList.remove('open');
+    });
+
+    document.getElementById('form-entry').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rc = document.getElementById('in-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const nn = document.getElementById('in-nickname').value.trim();
+      if (!rc || !nn) { showToast('방 코드와 닉네임을 모두 입력해 주세요.'); return; }
+      identity.roomCode = rc;
+      identity.nickname = nn;
+      saveIdentity();
+      document.getElementById('entry-modal').classList.remove('open');
+
+      if (roomState.mode === 'live' && fb) {
+        await connectFirestoreRoom();
+      } else {
+        ensureMemberInDemo(nn);
+        syncRoomStateFromDemo();
+        renderAll();
+      }
+      showToast(`${rc} 방에 '${nn}'님으로 입장했습니다.`);
+    });
+
+    // Global click delegation
+    document.body.addEventListener('click', async (e) => {
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) {
+        const dest = goBtn.getAttribute('data-go');
+        if (goBtn.id === 'hero-cta-btn' && dest === 'step1') {
+          const nextInc = MODULES.find(m => !localData.completedModules[m.id]);
+          if (nextInc) currentMod = nextInc.id;
+        }
+        goView(dest);
+        return;
+      }
+
+      const swUser = e.target.closest('[data-switch-user]');
+      if (swUser) {
+        identity.nickname = swUser.getAttribute('data-switch-user');
+        saveIdentity();
+        renderAll();
+        showToast(`'${identity.nickname}' 시점으로 전환했습니다.`);
+        return;
+      }
+
+      const selMod = e.target.closest('[data-select-mod], [data-step-mod]');
+      if (selMod) {
+        currentMod = selMod.getAttribute('data-select-mod') || selMod.getAttribute('data-step-mod');
+        renderStep1Modules();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const togMod = e.target.closest('[data-toggle-mod]');
+      if (togMod) {
+        const mid = togMod.getAttribute('data-toggle-mod');
+        localData.completedModules[mid] = !localData.completedModules[mid];
+        saveLocal();
+        renderAll();
+        showToast(localData.completedModules[mid] ? '모듈을 완료 처리했습니다!' : '완료 표시를 해제했습니다.');
+        return;
+      }
+
+      const typeBtn = e.target.closest('[data-type-tab]');
+      if (typeBtn) { renderTypeTab(typeBtn.getAttribute('data-type-tab')); return; }
+
+      const tfBtn = e.target.closest('[data-topic-filter]');
+      if (tfBtn) { renderTopicFilter(tfBtn.getAttribute('data-topic-filter')); return; }
+
+      const ccBtn = e.target.closest('[data-char-calc]');
+      if (ccBtn) {
+        const [tabsId, bodyId] = ccBtn.getAttribute('data-calc-target').split('|');
+        renderCharCalc(tabsId, bodyId, Number(ccBtn.getAttribute('data-char-calc')));
+        return;
+      }
+
+      const voteBtn = e.target.closest('[data-vote-opt]');
+      if (voteBtn) { await toggleVote(voteBtn.getAttribute('data-vote-opt')); return; }
+
+      const confBtn = e.target.closest('[data-confirm-opt]');
+      if (confBtn) { await confirmSchedule(confBtn.getAttribute('data-confirm-opt')); return; }
+
+      const recPill = e.target.closest('[data-pick-recipient]');
+      if (recPill) {
+        selectedRecipient = recPill.getAttribute('data-pick-recipient');
+        renderStep4(getActiveRound(), roomState.members.filter(m => m !== identity.nickname));
+        return;
+      }
+
+      const fbTagBtn = e.target.closest('[data-toggle-fbtag]');
+      if (fbTagBtn) {
+        const t = fbTagBtn.getAttribute('data-toggle-fbtag');
+        const idx = selectedFbTags.indexOf(t);
+        if (idx >= 0) selectedFbTags.splice(idx, 1); else selectedFbTags.push(t);
+        renderStep4(getActiveRound(), roomState.members.filter(m => m !== identity.nickname));
+        return;
+      }
+
+      const pitBtn = e.target.closest('[data-toggle-pitfall]');
+      if (pitBtn) {
+        const t = pitBtn.getAttribute('data-toggle-pitfall');
+        const idx = selectedPitfallTags.indexOf(t);
+        if (idx >= 0) selectedPitfallTags.splice(idx, 1); else selectedPitfallTags.push(t);
+        renderStep4(getActiveRound(), roomState.members.filter(m => m !== identity.nickname));
+        return;
+      }
+
+      const mQuizBtn = e.target.closest('[data-mquiz]');
+      if (mQuizBtn) {
+        const [mid, qi, oi] = mQuizBtn.getAttribute('data-mquiz').split('|');
+        if (!localData.moduleQuizAnswers[mid]) localData.moduleQuizAnswers[mid] = {};
+        localData.moduleQuizAnswers[mid][Number(qi)] = Number(oi);
+        saveLocal();
+        renderModuleQuiz(mid);
+        return;
+      }
+
+      const resetMq = e.target.closest('[data-reset-mquiz]');
+      if (resetMq) {
+        const mid = resetMq.getAttribute('data-reset-mquiz');
+        delete localData.moduleQuizAnswers[mid];
+        saveLocal();
+        renderModuleQuiz(mid);
+        showToast('퀴즈를 다시 풀 수 있게 초기화했습니다.');
+        return;
+      }
+
+      const tQuizBtn = e.target.closest('[data-tquiz]');
+      if (tQuizBtn) {
+        const [rk, qi, oi] = tQuizBtn.getAttribute('data-tquiz').split('|');
+        if (!localData.topicQuizAnswers[rk]) localData.topicQuizAnswers[rk] = {};
+        localData.topicQuizAnswers[rk][Number(qi)] = Number(oi);
+        saveLocal();
+        renderTopicQuiz(getActiveRound(), getEffectiveTopic(getActiveRound()));
+        return;
+      }
+
+      const swRound = e.target.closest('[data-switch-round]');
+      if (swRound) { await switchActiveRound(swRound.getAttribute('data-switch-round')); return; }
+
+      if (e.target.closest('#active-flashcard')) {
+        flashFlipped = !flashFlipped;
+        renderStep3Topic(getActiveRound(), getEffectiveTopic(getActiveRound()));
+      }
+    });
+
+    // Checklists change delegation
+    document.body.addEventListener('change', (e) => {
+      const pre = e.target.closest('[data-pre-check]');
+      if (pre) {
+        localData.preChecks[pre.getAttribute('data-pre-check')] = pre.checked;
+        saveLocal();
+        renderChecklistsAndRubric();
+        return;
+      }
+      const post = e.target.closest('[data-post-check]');
+      if (post) {
+        localData.postChecks[post.getAttribute('data-post-check')] = post.checked;
+        saveLocal();
+        renderChecklistsAndRubric();
+        return;
+      }
+      const ft = e.target.closest('[data-focus-tag]');
+      if (ft) {
+        localData.focusTags[ft.getAttribute('data-focus-tag')] = ft.checked;
+        saveLocal();
+        renderChecklistsAndRubric();
+      }
+    });
+
+    document.getElementById('btn-reset-topic-quiz').addEventListener('click', () => {
+      const r = getActiveRound();
+      delete localData.topicQuizAnswers[r?.id || 'round_1'];
+      saveLocal();
+      renderTopicQuiz(r, getEffectiveTopic(r));
+      showToast('회차 퀴즈를 초기화했습니다.');
+    });
+
+    document.getElementById('btn-reset-checks').addEventListener('click', () => {
+      localData.preChecks = {};
+      localData.postChecks = {};
+      saveLocal();
+      renderChecklistsAndRubric();
+      showToast('체크리스트를 초기화했습니다.');
+    });
+
+    // Step 2 Add schedule form
+    document.getElementById('form-add-schedule').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const date = document.getElementById('sched-date').value;
+      const time = document.getElementById('sched-time').value;
+      const place = document.getElementById('sched-place').value.trim();
+      const memo = document.getElementById('sched-memo').value.trim();
+      if (!date || !time || !place) return;
+      await addScheduleOption(date, time, place, memo);
+      e.target.reset();
+      document.getElementById('sched-time').value = '19:00';
+    });
+
+    // Step 3 Topic actions
+    document.getElementById('btn-refresh-topics').addEventListener('click', () => fetchWeeklyTopics(true));
+    document.getElementById('btn-copy-topic').addEventListener('click', () => {
+      const r = getActiveRound();
+      const w = getEffectiveTopic(r);
+      const links = (Array.isArray(w.readings) && w.readings.length)
+        ? w.readings.map((rd, i) => `  ${i + 1}) ${rd.title}: ${rd.url}`).join('\n')
+        : '  (확정 후 업데이트)';
+      copyText([
+        `[${r ? `${r.roundNumber}회차` : '이번 회차'} 논술 스터디 안내]`,
+        `일시·장소: ${r && r.confirmedSchedule ? r.confirmedSchedule : (w.place_time || '합의 중')}`,
+        `논제: ${w.topic || ''}`,
+        '',
+        '■ 사전 읽기 자료',
+        links,
+        '',
+        '- 매 회차 무조건 현장 60분 손글씨 실전 집필 (사전 집필 없음)',
+        '- 핵심 수치(출처) + 찬반 논거 + 내 입장 5줄만 가볍게 준비해 오세요!'
+      ].join('\n'));
+    });
+
+    document.getElementById('form-edit-topic').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = document.getElementById('ed-topic-title').value.trim();
+      const bg = document.getElementById('ed-topic-bg').value.trim();
+      const tips = document.getElementById('ed-topic-tips').value.trim();
+      if (!t) return;
+      await saveRoundTopic({ topic: t, background: bg, structure_tips: tips });
+    });
+
+    // Flashcards controls
+    document.getElementById('btn-flash-prev').addEventListener('click', () => {
+      flashIdx = (flashIdx + 3) % 4; flashFlipped = false;
+      renderStep3Topic(getActiveRound(), getEffectiveTopic(getActiveRound()));
+    });
+    document.getElementById('btn-flash-next').addEventListener('click', () => {
+      flashIdx = (flashIdx + 1) % 4; flashFlipped = false;
+      renderStep3Topic(getActiveRound(), getEffectiveTopic(getActiveRound()));
+    });
+    document.getElementById('btn-flash-flip').addEventListener('click', () => {
+      flashFlipped = !flashFlipped;
+      renderStep3Topic(getActiveRound(), getEffectiveTopic(getActiveRound()));
+    });
+
+    // Prep memo auto-save
+    document.getElementById('s3-prep-memo').addEventListener('input', (e) => {
+      const r = getActiveRound();
+      localData.prepMemos[r?.id || 'r1'] = e.target.value;
+      saveLocal();
+      document.getElementById('prep-memo-saved').textContent = '저장됨 ✓';
+    });
+
+    // Timer controls
+    document.querySelectorAll('[data-tmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        currentTimerMode = btn.getAttribute('data-tmode');
+        remaining = TIMER_MODES[currentTimerMode].total;
+        lastStageIdx = -1;
+        renderTimer();
+      });
+    });
+    document.getElementById('btn-timer-start').addEventListener('click', () => {
+      if (timerInterval || remaining <= 0) return;
+      lastStageIdx = -1;
+      timerInterval = setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        renderTimer();
+        if (remaining === 0) {
+          stopTimer();
+          beep();
+          showToast('60분 집필 종료! 아래에서 상대방 첨삭을 보내세요.');
+        }
+      }, 1000);
+      renderTimer();
+    });
+    document.getElementById('btn-timer-pause').addEventListener('click', () => { stopTimer(); renderTimer(); });
+    document.getElementById('btn-timer-reset').addEventListener('click', () => {
+      stopTimer();
+      remaining = TIMER_MODES[currentTimerMode].total;
+      lastStageIdx = -1;
+      renderTimer();
+    });
+    document.getElementById('btn-timer-mute').addEventListener('click', (e) => {
+      timerMuted = !timerMuted;
+      e.target.textContent = timerMuted ? '🔕 소리 OFF' : '🔔 소리 ON';
+    });
+
+    // Add custom recipient
+    document.getElementById('btn-add-recipient').addEventListener('click', async () => {
+      const name = document.getElementById('fb-custom-recipient').value.trim();
+      if (!name) return;
+      if (name === identity.nickname) { showToast('본인 외 다른 멤버 이름을 입력해 주세요.'); return; }
+      if (roomState.mode === 'live' && fb) {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'rooms', identity.roomCode, 'members', memberKey(name)), {
+          nickname: name, lastActiveAt: Date.now()
+        }, { merge: true });
+      } else {
+        ensureMemberInDemo(name);
+        syncRoomStateFromDemo();
+      }
+      selectedRecipient = name;
+      document.getElementById('fb-custom-recipient').value = '';
+      renderAll();
+      showToast(`'${name}'님을 받는 사람에 추가했습니다.`);
+    });
+
+    // Send peer feedback (structured 4 criteria + 잘된 점 / 한마디; any single field can be left blank)
+    document.getElementById('form-send-feedback').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedRecipient) { showToast('받는 사람을 선택해 주세요.'); return; }
+      const logic = document.getElementById('fb-c-logic').value.trim();
+      const balance = document.getElementById('fb-c-balance').value.trim();
+      const role = document.getElementById('fb-c-role').value.trim();
+      const data = document.getElementById('fb-c-data').value.trim();
+      const strength = document.getElementById('fb-strength').value.trim();
+      if (!logic && !balance && !role && !data && !strength && !selectedPitfallTags.length) {
+        showToast('4가지 기준, 태그, 잘된 점 중 한 가지 이상 선택·입력해 주세요.');
+        return;
+      }
+
+      await sendPeerFeedback({
+        toMember: selectedRecipient,
+        tags: [...selectedFbTags],
+        pitfalls: [...selectedPitfallTags],
+        logic, balance, role, data,
+        strength,
+        comment: '',
+        idea: ''
+      });
+
+      ['fb-c-logic', 'fb-c-balance', 'fb-c-role', 'fb-c-data', 'fb-strength'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      selectedFbTags = [];
+      selectedPitfallTags = [];
+      renderAll();
+    });
+
+    // Step 5 Save one-line improvement & review memos
+    document.getElementById('btn-save-improve').addEventListener('click', () => {
+      localData.oneLineImprove = document.getElementById('s5-improve-input').value.trim();
+      saveLocal();
+      renderAll();
+      showToast('다음 회차 한 줄 개선점을 고정했습니다!');
+    });
+
+    document.body.addEventListener('input', (e) => {
+      const rm = e.target.closest('[data-review-memo]');
+      if (rm) {
+        localData.reviewMemos[rm.getAttribute('data-review-memo')] = rm.value;
+        saveLocal();
+      }
+    });
+
+    // Optional Demo Data Seed / Reset buttons
+    document.getElementById('btn-seed-demo').addEventListener('click', () => {
+      demoDb = createSampleDemoDb();
+      saveDemo();
+      syncRoomStateFromDemo();
+      renderAll();
+      showToast('4인 체험용 예시 데이터를 채웠습니다.');
+    });
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      demoDb = createCleanEmptyDb();
+      saveDemo();
+      syncRoomStateFromDemo();
+      renderAll();
+      showToast('초기 빈 상태로 되돌렸습니다.');
+    });
+
+    // Personal AI 2nd-Pass Critique Helper (no API key, no brand names)
+    function buildAiCritiquePrompt() {
+      const r = getActiveRound();
+      const rk = r?.id || 'round_1';
+      const tObj = getEffectiveTopic(r);
+      const draft = (localData.aiDrafts[rk] || '').trim();
+      const lines = [
+        '첨부한 손글씨 답안지 사진을 꼼꼼히 읽고, 아래 기준(점수 없음)에 맞춰 구체적으로 진단해 줘.',
+        '- 숫자 점수나 등급은 절대 매기지 마.',
+        '- 전체 답안을 대신 다시 쓰지 마.',
+        '- 사진에서 판독이 어려운 글자는 억지로 추정하지 말고 [판독 불가]로 표시해 줘.',
+        '',
+        `[회차 / 논제] ${r ? `${r.roundNumber}회차` : '이번 회차'} · ${tObj.topic || '자유 논제'}`,
+        '',
+        '[5대 섹션 정밀 점검 — 모듈 1~7 세부 기준 전체 반영]',
+        '1. 경제·경영 논리: 개념 정의 정확성, 인과관계 사슬·논리 비약 문장 지목, OREO 구조(주장-이유-근거-소결) 유지, 왜?/어떻게?(2W1H) 심화 여부',
+        '2. 균형·트레이드오프: 반대 논리·한계·부작용 반영 여부, 일방적 단정·편향 배제, 예상 반론에 대한 재반박 타당성',
+        '3. 정책·기관 역할 연결: 제시 대안과 실제 실행 주체·고유 역할 정합성, 추상적 당위론("노력해야 한다") 배제, 현실적 실행 가능성',
+        '4. 근거 수치·팩트: 정확한 수치·기준 시점·출처, %와 %p 구분, 수치의 논리적 연결, 팩트 왜곡·추정 배제',
+        '5. 구조·문장·빼기/더하기 세부 점검:',
+        '   - 구조: 서론·본론·결론 분량 균형(1.3:2:0.7 기준), 수미상관, 본론에 없던 새 쟁점을 결론에 넣지 않았는지',
+        '   - 가독성: 두괄식 소제목·핵심 문장 배치, 문단 길이 균형',
+        '   - 빼기: 감정적·구어적 표현, 불필요한 수식어·접속어, 반복·중복 어휘("것" 남발), 장황한 주어/피동·번역투, 서론·결론 금지 표현(~에 대하여 알아보자, 내 생각에는, ~일지도 모른다 등)',
+        '   - 더하기: 정확한 전문 용어, 구체적 예시·사례 연결, 주술 호응·시제 일치, 문장 길이 조절',
+        '',
+        '[마지막 요약]',
+        '- 가장 잘된 점 2개',
+        '- 가장 먼저 고칠 보완점 2개',
+        '- 다음 회차 한 줄 개선점 1개'
+      ];
+      if (draft) {
+        lines.push('', '[보조 텍스트 메모]', draft);
+      }
+      return lines.join('\n');
+    }
+
+    document.getElementById('btn-copy-ai-prompt-s4').addEventListener('click', () => copyText(buildAiCritiquePrompt()));
+    document.getElementById('btn-copy-ai-prompt-s5').addEventListener('click', () => copyText(buildAiCritiquePrompt()));
+
+    document.getElementById('s4-ai-draft').addEventListener('input', (e) => {
+      const r = getActiveRound();
+      localData.aiDrafts[r?.id || 'round_1'] = e.target.value;
+      saveLocal();
+    });
+    document.getElementById('s5-ai-memo').addEventListener('input', (e) => {
+      const r = getActiveRound();
+      localData.aiCritiques[r?.id || 'round_1'] = e.target.value;
+      saveLocal();
+      document.getElementById('s5-ai-saved-tag').textContent = '저장됨 ✓';
+    });
+
+    // Export JSON & CSV (UTF-8 BOM for Korean Excel)
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        roomCode: identity.roomCode,
+        nickname: identity.nickname,
+        localData,
+        receivedFeedbacks: roomState.feedbacks.filter(f => f.toMember === identity.nickname),
+        sentFeedbacks: roomState.feedbacks.filter(f => f.fromMember === identity.nickname),
+        personalAiCritiques: localData.aiCritiques
+      };
+      downloadBlob(JSON.stringify(payload, null, 2), `essay_study_backup_${todayStr()}.json`, 'application/json;charset=utf-8');
+      showToast('JSON 백업을 저장했습니다.');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const mine = roomState.feedbacks.filter(f => f.toMember === identity.nickname);
+      const header = ['회차', '논제', '보낸사람', '관점태그', '아쉬운포인트태그', '경제_경영_논리', '균형_트레이드오프', '정책_기관_역할_연결', '근거_수치_팩트', '잘된점_한마디', '복습메모', '개인_AI_첨삭메모'];
+      const rows = mine.map(f => {
+        const c = f.criteria || {};
+        return [
+          `${f.roundNumber || 1}회차`,
+          f.topicTitle || '',
+          f.fromMember || '',
+          (f.tags || []).join(' / '),
+          (f.pitfalls || []).join(' / '),
+          c.logic || '',
+          c.balance || '',
+          c.role || '',
+          c.data || f.comment || '',
+          f.strength || '',
+          localData.reviewMemos[f.roundId] || '',
+          localData.aiCritiques[f.roundId] || ''
+        ].map(csvCell).join(',');
+      });
+      const bom = '\uFEFF';
+      downloadBlob(bom + [header.map(csvCell).join(','), ...rows].join('\r\n'), `내_첨삭함_${identity.nickname}_${todayStr()}.csv`, 'text/csv;charset=utf-8');
+      showToast('CSV 파일을 내려받았습니다 (한글 엑셀 호환).');
+    });
+
+    // Step 6 Create next round
+    document.getElementById('btn-create-next-round').addEventListener('click', async () => {
+      await createNextRound();
+    });
+
+    /* =====================================================================
+       🚀 INIT
+       ===================================================================== */
+    document.getElementById('sched-date').value = todayStr();
+    renderTypeTab('solve');
+    renderTopicFilter('core');
+    renderIssuePatterns();
+    renderCharCalc('m6-char-tabs', 'm6-char-body', 1600);
+    renderCharCalc('s4-char-tabs', 's4-char-body', 1600);
+    renderChecklistsAndRubric();
+    renderTimer();
+    fetchWeeklyTopics(false);
+    initBackend();
+  })();
+  </script>
+</body>
+</html>
